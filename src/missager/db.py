@@ -1,0 +1,73 @@
+"""SQLite storage: one row per paper, one row per sighting of it in a source."""
+
+import json
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .dedup import canonical_key
+from .models import Item
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS papers (
+    key         TEXT PRIMARY KEY,        -- canonical_key(): 'arxiv:2611.28167', 'doi:...', 'title:...'
+    title       TEXT NOT NULL,
+    url         TEXT NOT NULL,
+    authors     TEXT NOT NULL DEFAULT '[]',
+    abstract    TEXT NOT NULL DEFAULT '',
+    published   TEXT,
+    pdf_url     TEXT,
+    code_url    TEXT,
+    first_seen  TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sightings (
+    source      TEXT NOT NULL,
+    source_id   TEXT NOT NULL,
+    paper_key   TEXT NOT NULL REFERENCES papers(key),
+    signals     TEXT NOT NULL DEFAULT '{}',
+    seen_at     TEXT NOT NULL,
+    PRIMARY KEY (source, source_id)
+);
+CREATE INDEX IF NOT EXISTS sightings_paper ON sightings(paper_key);
+"""
+
+
+def connect(path: Path) -> sqlite3.Connection:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row
+    conn.executescript(SCHEMA)
+    return conn
+
+
+def save(conn: sqlite3.Connection, items: list[Item]) -> tuple[int, int]:
+    """Store items; returns (new papers, duplicate sightings merged into existing papers)."""
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    new = merged = 0
+    with conn:
+        for it in items:
+            key = canonical_key(it)
+            cur = conn.execute(
+                "INSERT OR IGNORE INTO papers (key, title, url, authors, abstract, published,"
+                " pdf_url, code_url, first_seen) VALUES (?,?,?,?,?,?,?,?,?)",
+                (key, it.title, it.url, json.dumps(it.authors), it.abstract, it.published,
+                 it.pdf_url, it.code_url, now),
+            )
+            if cur.rowcount:
+                new += 1
+            else:
+                merged += 1
+                # A later source may know things the first one didn't (e.g. HF knows the repo).
+                conn.execute(
+                    "UPDATE papers SET code_url = COALESCE(code_url, ?), pdf_url = COALESCE(pdf_url, ?),"
+                    " abstract = CASE WHEN abstract = '' THEN ? ELSE abstract END WHERE key = ?",
+                    (it.code_url, it.pdf_url, it.abstract, key),
+                )
+            # Re-sighting from the same source refreshes its signals (upvotes keep climbing).
+            conn.execute(
+                "INSERT INTO sightings (source, source_id, paper_key, signals, seen_at) VALUES (?,?,?,?,?)"
+                " ON CONFLICT(source, source_id) DO UPDATE SET signals = excluded.signals,"
+                " seen_at = excluded.seen_at",
+                (it.source, it.source_id, key, json.dumps(it.signals), now),
+            )
+    return new, merged
