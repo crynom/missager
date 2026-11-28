@@ -47,12 +47,12 @@ def _unwrap(text: str) -> str:
 MIN_WORDS = 7  # shorter "sentences" are bullet headers ("Dynamic loop allocation across noise levels.")
 
 
-def sentences(text: str) -> list[str]:
+def sentences(text: str, max_chars: int = MAX_SENTENCE_CHARS) -> list[str]:
     out = []
     for para in _unwrap(text).split("\n\n"):
         for s in _SENT_END.split(para.strip()):
             s = s.strip()
-            if (25 <= len(s) <= MAX_SENTENCE_CHARS and len(s.split()) >= MIN_WORDS
+            if (25 <= len(s) <= max_chars and len(s.split()) >= MIN_WORDS
                     and not _is_junk(s)):
                 out.append(s)
     return out
@@ -84,17 +84,17 @@ _HEADING = re.compile(
 
 def split_sections(raw: str) -> dict[str, str]:
     """Map lowercased section name ('introduction', 'limitations', ...) to its text.
-    The first occurrence of a name wins (a later 'Limitations' in the appendix doesn't
-    replace the main one). Text before the first heading is stored as 'front'."""
+    A name that appears twice gets both texts joined. Reading stops at References or
+    Appendix, which are not stored. Text before the first heading is stored as 'front'."""
     sections: dict[str, str] = {}
     matches = list(_HEADING.finditer(raw))
     sections["front"] = raw[: matches[0].start()] if matches else raw
     for i, m in enumerate(matches):
         name = m.group(1).lower().split()[0].rstrip("s")  # "Limitations and..." -> "limitation"
-        end = matches[i + 1].start() if i + 1 < len(matches) else len(raw)
-        sections.setdefault(name, raw[m.end():end])
         if name in ("reference", "appendix"):
             break  # what follows is bibliography or appendix, not the paper's own claims
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(raw)
+        sections[name] = sections.get(name, "") + "\n\n" + raw[m.end():end]
     return sections
 
 
@@ -109,8 +109,15 @@ _CONTRIB_VERB = re.compile(
     r"formulate|identify|find|establish|provide)\b", re.I)
 _RESULT = re.compile(
     r"(\boutperform|\bimprov|\bsurpass|\bbeat|\bexceed|\bgains?\b|\breach|\bachiev|\blower|\bboost|"
-    r"state[- ]of[- ]the[- ]art|\bSOTA\b|\breduc|\bspeed ?up|\bfaster\b|\bfewer\b|\btriples?|\bdoubles?)",
+    r"state[- ]of[- ]the[- ]art|\bSOTA\b|\breduc|\bspeed ?up|\bfaster\b|\bfewer\b|\btriples?|\bdoubles?|"
+    r"\bcuts?\b|\bsav(e|es|ing)\b|\bincreas|\brais|\brises?\b|\bdrops?\b|\bmatch(es)?\b|\brequires?\b)",
     re.I)
+# A headline stated as a ranking, often with no number in the sentence itself:
+# "StateWeaver ranks first overall on ViMax-Bench", "achieves the best ADE across all datasets".
+_RANK_CLAIM = re.compile(
+    r"\b(ranks? (first|1st|top|second)|(achiev|obtain|attain|deliver)\w* (the )?(best|highest|lowest|"
+    r"strongest)|state[- ]of[- ]the[- ]art (results?|performance)|new state[- ]of[- ]the[- ]art|"
+    r"outperform\w* (all|every|each)|best (performance|results?|overall))\b", re.I)
 # A real figure, not just any digit ("five benchmarks", "Section 3", "GPT-6" don't count).
 _FIGURE = re.compile(
     r"(\d+(\.\d+)?\s?(%|x\b|×|points?|pp\b|percentage)|\b\d+\.\d+\b|→|\\rightarrow|"
@@ -184,25 +191,51 @@ def contributions(abstract: str, intro: str) -> list[str]:
     return _pick([s for s in pool if _CONTRIB_VERB.search(s) and not _is_result(s)])
 
 
-CANDIDATES = 10  # how many ranked result sentences a chooser (the LLM) gets to pick from
+CANDIDATES = 15  # how many ranked result sentences a chooser (the LLM) gets to pick from
+RESULT_MAX_CHARS = 700  # headline sentences that list 5 benchmarks run long ("+8.9 on DUDE, ...")
+
+# Where a section's sentences rank by default. Unknown headings ("4 Evaluation") land in
+# whichever known section precedes them, so every section is searched, not just "results".
+_SECTION_BONUS = {"introduction": 0.25, "result": 0.25, "experiment": 0.25,
+                  "conclusion": 0.1, "discussion": 0.1}
+# Sections whose numbers are someone else's (prior work) or not results at all.
+_NOT_OWN_RESULTS = {"related", "background", "acknowledgment", "acknowledgement"}
 
 
-def key_result_candidates(abstract: str, intro: str = "", results: str = "",
+def key_result_candidates(abstract: str, sections: dict[str, str] | None = None,
                           n: int = CANDIDATES) -> list[str]:
-    """Sentences that carry a real figure AND say what it shows, best-ranked first.
+    """Sentences that state a result, best-ranked first. A result is a real figure plus a
+    result word (or two figures), or a ranking claim ("ranks first overall on X").
     Ranked by figures, deltas and result words; the abstract wins ties (it states the headline)."""
     def strength(s: str, bonus: float) -> float:
         figures = min(4, len(_FIGURE.findall(s)))  # capped: a table in prose isn't a headline
         deltas = min(3, len(_DELTA.findall(s)))  # "+8.9 on DUDE", "over the SFT baseline"
         ablation = 3 if _ABLATION.search(s) else 0  # "0.724 vs 0.704 without SF"
-        return figures + deltas + len(_RESULT.findall(s)) * 0.5 + bonus - ablation
+        rank = 2 if _RANK_CLAIM.search(s) else 0  # worth about two figures
+        return figures + deltas + rank + len(_RESULT.findall(s)) * 0.5 + bonus - ablation
+
+    texts = [(abstract, 0.5)] + [(body, _SECTION_BONUS.get(name, 0.0))
+                                 for name, body in (sections or {}).items()
+                                 if name not in _NOT_OWN_RESULTS]
     cands: list[tuple[float, str]] = []
-    for text, bonus in ((abstract, 0.5), (intro, 0.25), (results, 0.0)):
-        for s in sentences(text):
-            if _FIGURE.search(s) and (_RESULT.search(s) or len(_FIGURE.findall(s)) >= 2):
+    from_abstract: set[str] = set()
+    for i, (text, bonus) in enumerate(texts):
+        for s in sentences(text, RESULT_MAX_CHARS):
+            figured = _FIGURE.search(s) and (_RESULT.search(s) or len(_FIGURE.findall(s)) >= 2)
+            if figured or _RANK_CLAIM.search(s):
                 cands.append((strength(s, bonus), s))
-    cands.sort(key=lambda c: c[0], reverse=True)
-    return _pick([s for _, s in cands], n)
+                if i == 0:
+                    from_abstract.add(s)
+    score: dict[str, float] = {}
+    for sc, s in cands:
+        score[s] = max(sc, score.get(s, sc))
+    ranked = sorted(score, key=score.get, reverse=True)
+    # Dedup with abstract sentences first, so when the body restates a claim, the abstract's
+    # (usually cleaner, self-contained) wording is the one kept. Then restore score order.
+    abstract_first = [s for s in ranked if s in from_abstract] + [s for s in ranked if s not in from_abstract]
+    unique = sorted(_pick(abstract_first, len(abstract_first)), key=score.get, reverse=True)
+    # The abstract is where authors put their headline; never let body sentences crowd it out.
+    return unique[:n] + [s for s in unique[n:] if s in from_abstract]
 
 
 # A chooser gets the ranked candidates and returns indices into them (best first),
@@ -210,10 +243,10 @@ def key_result_candidates(abstract: str, intro: str = "", results: str = "",
 Chooser = Callable[[list[str]], "list[int] | None"]
 
 
-def key_result(abstract: str, intro: str = "", results: str = "",
+def key_result(abstract: str, sections: dict[str, str] | None = None,
                chooser: Chooser | None = None) -> tuple[list[str], str]:
     """Up to 2 headline sentences, and who picked them: "llm" or "rules"."""
-    cands = key_result_candidates(abstract, intro, results)
+    cands = key_result_candidates(abstract, sections)
     if chooser and len(cands) > 1:
         picks = chooser(cands)
         if picks:
@@ -253,8 +286,7 @@ def build(abstract: str, raw_pdf_text: str | None, chooser: Chooser | None = Non
     main_text = raw_pdf_text[: cut.start()] if cut else raw_pdf_text
     # Our stored abstract (from HF/arXiv metadata) is cleaner than the PDF's; prefer it.
     abstract = abstract or secs.get("abstract", "")
-    result, by = key_result(abstract, secs.get("introduction", ""),
-                            secs.get("result", "") + secs.get("experiment", ""), chooser)
+    result, by = key_result(abstract, secs, chooser)
     return Card(
         contributions=contributions(abstract, secs.get("introduction", "")),
         key_result=result,
