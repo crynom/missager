@@ -32,6 +32,50 @@ Candidates:
 Answer with JSON only: {{"picks": [<candidate numbers, best first, at most 2>]}}"""
 
 
+LIMITS_PROMPT = """You help a busy researcher decide whether to read a paper.
+Below are the paper's title, its abstract, and numbered candidate sentences copied from the paper,
+each tagged with the section it comes from.
+Pick up to 3 candidates that state a LIMITATION or CAVEAT of THIS paper's own work: narrow scope
+or scale, high compute cost or hardware needs, small or unreliable evaluation, cases where the
+proposed method fails or does worse, things the paper did not test, or comparisons that may not
+be fair (e.g. a re-implemented baseline, overlapping train/test data).
+
+Do NOT pick: findings about other models or baselines (including "model X does worse on Y" when X
+is not the paper's own method), ablation results showing that removing a component hurts (that is
+evidence FOR the method, not a weakness), introductory lines like "Our work has several
+limitations", future-work plans that name no weakness, descriptions of the method or of the
+paper's scope, and motivation about what existing approaches cannot do.
+Prefer the most concrete and consequential caveats. If no candidate is a real limitation of this
+paper, answer with an empty list.
+
+Title: {title}
+
+Abstract: {abstract}
+
+Candidates:
+{candidates}
+
+Answer with JSON only: {{"picks": [<candidate numbers, most important first, at most 3>]}}"""
+
+
+def _parse_picks(answer: dict | None, n_cands: int, max_n: int) -> list[int] | None:
+    """Valid 0-based indices from {"picks": [...]}; [] if the model chose none; None if unusable."""
+    if not answer or not isinstance(answer.get("picks"), list):
+        return None
+    picks: list[int] = []
+    for p in answer["picks"]:
+        # Models sometimes answer "3" or 3.0; anything out of range is ignored, not trusted.
+        try:
+            i = int(p) - 1
+        except (TypeError, ValueError):
+            continue
+        if 0 <= i < n_cands and i not in picks:
+            picks.append(i)
+    if answer["picks"] and not picks:
+        return None  # it tried to answer but every pick was invalid: don't read that as "none"
+    return picks[:max_n]
+
+
 class Ollama:
     def __init__(self, url: str = DEFAULT_URL, model: str = DEFAULT_MODEL, timeout: float = 180):
         self.url, self.model = url.rstrip("/"), model
@@ -67,15 +111,14 @@ class Ollama:
         listing = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(candidates))
         answer = self.json(HEADLINE_PROMPT.format(
             title=title, abstract=abstract[:3000], candidates=listing))
-        if not answer or not isinstance(answer.get("picks"), list):
-            return None
-        picks: list[int] = []
-        for p in answer["picks"]:
-            # Models sometimes answer "3" or 3.0; anything out of range is ignored, not trusted.
-            try:
-                i = int(p) - 1
-            except (TypeError, ValueError):
-                continue
-            if 0 <= i < len(candidates) and i not in picks:
-                picks.append(i)
-        return picks[:2] or None
+        return _parse_picks(answer, len(candidates), 2) or None  # every paper has *a* result
+
+    def pick_limitations(self, title: str, abstract: str,
+                         candidates: list[tuple[str, str]]) -> list[int] | None:
+        """Indices into `candidates` (best first, at most 3), [] for "none", None to fall back."""
+        if not candidates:
+            return []
+        listing = "\n".join(f"{i + 1}. [{sec}] {s}" for i, (sec, s) in enumerate(candidates))
+        answer = self.json(LIMITS_PROMPT.format(
+            title=title, abstract=abstract[:3000], candidates=listing))
+        return _parse_picks(answer, len(candidates), 3)

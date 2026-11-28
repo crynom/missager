@@ -23,6 +23,7 @@ class Card:
     limitations: list[str] = field(default_factory=list)
     from_pdf: bool = False  # False = built from the abstract only
     key_result_by: str = "rules"  # "llm" when a chooser picked among the rules' candidates
+    limitations_by: str = "rules"
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -254,7 +255,89 @@ def key_result(abstract: str, sections: dict[str, str] | None = None,
     return cands[:2], "rules"
 
 
+# Caveat cues for *candidates*. Much broader than _LIMIT on purpose: these also catch
+# findings about other methods, so they are only safe when a chooser (the LLM) filters.
+_CAVEAT = re.compile(
+    r"\b(constrain\w*|due to (limited|computational|cost|resource|budget)|owing to|"
+    r"caution\w*|caveat|should be (read|interpreted)|not (directly )?comparable|"
+    r"may not (generali[sz]e|reflect|hold|transfer|capture)|approximat\w+|proxy\b|"
+    r"only (\d+|a (few|small|single|subset)|one|two|three|small|limited)|small (sample|number|set)|"
+    r"re-?implement\w*|our ([\w-]+ )?implementation|overlap\w*|leak\w*|contaminat\w*|"
+    r"share (some|the same)|"
+    r"\d+\s?(GPUs?|A100s?|H100s?|H200s?|A800s?)\b|GPU[- ]hours?|extra (GPUs?|memory|cost|compute)|"
+    r"computational(ly)? (cost|expensive|overhead)|overhead|"
+    r"cannot|can ?not|did not|does not|do not|fails? to|unable to|struggl\w*|misses|"
+    r"falls? (from|to|short)|worse than|lags?\b|underperform\w*|degrad\w*|"
+    r"(similar(ly)?|comparabl[ey]) to (some )?(the )?baselines?|on par with)\b", re.I)
+LIMIT_CANDIDATES = 20  # caveats hide all over experiment sections; the LLM sorts them out
+# Sentences whose subject is someone else's method ("They struggle...", "existing pipelines fail").
+_OTHERS_SUBJECT = re.compile(
+    r"^(They|These (methods|models|approaches|systems)|Existing|Current|Prior|Previous|"
+    r"Most (existing|current|prior))\b|\b(existing|current|prior|previous|standard|conventional)"
+    r" (methods?|approaches|models?|data pipelines?|pipelines?|systems?|SFT|agents?)\b", re.I)
+# Ablation write-ups that _ABLATION's words miss: "restricting to X degrades ..., validating Y".
+_ABLATION_FINDING = re.compile(r"\b(restricting|validat\w*|confirm\w*)\b", re.I)
+# Admissions clear enough to keep even inside an ablation sentence.
+_STRONG_CAVEAT = re.compile(
+    r"\b(constrain\w*|GPU[- ]hours?|due to|owing to|caution\w*|only \d+|approximat\w+|proxy)\b", re.I)
+
+
+def limitation_candidates(sections: dict[str, str], main_text: str,
+                          n: int = LIMIT_CANDIDATES) -> list[tuple[str, str]]:
+    """(section, sentence) pairs that might state a caveat of this paper, most likely first:
+    the whole dedicated Limitations section, a run-in "Limitations." paragraph, then cue
+    matches in discussion/conclusion, then cue matches anywhere else in the paper."""
+    out: list[tuple[str, str]] = []
+    if "limitation" in sections:
+        out += [("Limitations", s) for s in sentences(sections["limitation"])]
+    m = _RUNIN_LIMITS.search(main_text)
+    if m:
+        out += [("Limitations paragraph", s) for s in sentences(m.group(1))]
+    later = ("discussion", "conclusion")
+    for name in [k for k in later if k in sections] + [k for k in sections if k not in later]:
+        # The introduction's "they struggle" sentences are motivation about *other* work.
+        if name in ("limitation", "front", "abstract", "introduction") or name in _NOT_OWN_RESULTS:
+            continue
+        out += [(name.capitalize(), s) for s in sentences(sections[name], RESULT_MAX_CHARS)
+                if (_LIMIT.search(s) or _CAVEAT.search(s)) and not _OTHERS_LIMITS.search(s)
+                and not _OTHERS_SUBJECT.search(s)
+                # "Without probe_media, playability suffers" is an ablation finding, not a caveat,
+                # unless it admits a constraint ("Due to compute limits, we ablate on a subset")
+                and (_STRONG_CAVEAT.search(s)
+                     or not (_ABLATION.search(s) or _ABLATION_FINDING.search(s)))]
+    kept = set(_pick([s for _, s in out], len(out)))  # near-duplicate removal, first wins
+    seen: set[str] = set()
+    result = []
+    for label, s in out:
+        if s in kept and s not in seen:
+            seen.add(s)
+            result.append((label, s))
+    return result[:n]
+
+
+# Gets (section, sentence) candidates; returns indices (best first), [] for "none of these
+# is a real limitation", or None to fall back to the rules.
+LimitChooser = Callable[[list[tuple[str, str]]], "list[int] | None"]
+
+
+def limitations_picked(sections: dict[str, str], main_text: str,
+                       chooser: LimitChooser | None = None) -> tuple[list[str], str]:
+    """Up to MAX_SENTENCES limitations, and who picked them: "llm" or "rules"."""
+    if chooser:
+        cands = limitation_candidates(sections, main_text)
+        if cands:
+            picks = chooser(cands)
+            if picks:
+                return [cands[i][1] for i in picks[:MAX_SENTENCES]], "llm"
+            # An LLM "none" is only trusted when the paper has no Limitations section of its
+            # own: an 8B model saying a dedicated section holds nothing is the likelier error.
+            if picks == [] and "limitation" not in sections and not _RUNIN_LIMITS.search(main_text):
+                return [], "llm"
+    return limitations(sections, main_text), "rules"
+
+
 def limitations(sections: dict[str, str], main_text: str) -> list[str]:
+    """Rules-only limitations (used when no chooser is available)."""
     def own(ss: list[str]) -> list[str]:
         return [s for s in ss if not _OTHERS_LIMITS.search(s)]
     # 1. A dedicated section: its opening sentences ARE the limitations.
@@ -273,9 +356,11 @@ def limitations(sections: dict[str, str], main_text: str) -> list[str]:
     return _pick([s for s in own(pool) if _LIMIT.search(s)])
 
 
-def build(abstract: str, raw_pdf_text: str | None, chooser: Chooser | None = None) -> Card:
+def build(abstract: str, raw_pdf_text: str | None, chooser: Chooser | None = None,
+          limit_chooser: LimitChooser | None = None) -> Card:
     """Card from the full text when we have it; abstract-only otherwise (lab posts, failed fetches).
-    `chooser`, if given, picks the key result among the rules' candidates (e.g. a local LLM)."""
+    `chooser` / `limit_chooser`, if given, pick the key result / limitations among the rules'
+    candidates (e.g. a local LLM)."""
     if not raw_pdf_text:
         result, by = key_result(abstract, chooser=chooser)
         return Card(contributions=contributions(abstract, ""), key_result=result, key_result_by=by)
@@ -287,10 +372,12 @@ def build(abstract: str, raw_pdf_text: str | None, chooser: Chooser | None = Non
     # Our stored abstract (from HF/arXiv metadata) is cleaner than the PDF's; prefer it.
     abstract = abstract or secs.get("abstract", "")
     result, by = key_result(abstract, secs, chooser)
+    limits, limits_by = limitations_picked(secs, main_text, limit_chooser)
     return Card(
         contributions=contributions(abstract, secs.get("introduction", "")),
         key_result=result,
         key_result_by=by,
-        limitations=limitations(secs, main_text),
+        limitations=limits,
+        limitations_by=limits_by,
         from_pdf=True,
     )

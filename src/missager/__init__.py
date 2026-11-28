@@ -49,11 +49,15 @@ def build_cards(conn, client: httpx.Client, n: int, cache_dir: Path, cfg: dict) 
             path = pdfs.fetch(client, f.key, pdf_url, cache_dir)
             if path:
                 body, via = pdfs.text(path), "pdf"
-        chooser = (lambda cands, t=f.title, a=abstract: model.pick_headline(t, a, cands)) if model else None
-        card = cards.build(abstract, body, chooser)
+        chooser = limit_chooser = None
+        if model:
+            chooser = lambda cands, t=f.title, a=abstract: model.pick_headline(t, a, cands)
+            limit_chooser = lambda cands, t=f.title, a=abstract: model.pick_limitations(t, a, cands)
+        card = cards.build(abstract, body, chooser, limit_chooser)
         db.save_card(conn, f.key, card.to_dict() | {"via": via})
         filled = sum(bool(getattr(card, k)) for k in ("contributions", "key_result", "limitations"))
-        print(f"  {via:8} {filled}/3 slots  result:{card.key_result_by:5}  {f.title[:62]}")
+        print(f"  {via:8} {filled}/3 slots  result:{card.key_result_by:5} limits:{card.limitations_by:5}"
+              f"  {f.title[:56]}")
 
 
 def main() -> None:
