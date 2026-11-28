@@ -1,0 +1,15 @@
+# What Missager follows. Edit freely; the collectors read this on every run.
+
+[arxiv]
+categories = ["cs.CL", "cs.AI", "cs.IR"]
+
+[labs]
+# RSS/Atom feeds. Pages without a feed are handled in collectors/labs.py (see SCRAPED).
+openai = "https://openai.com/news/rss.xml"
+deepmind = "https://deepmind.google/blog/rss.xml"
+google_research = "https://research.google/blog/rss/"
+meta_ai = "https://engineering.fb.com/category/ai-research/feed/"
+
+[github]
+# "owner/repo" entries whose releases you want as cards, e.g. "langchain-ai/langgraph".
+repos = []

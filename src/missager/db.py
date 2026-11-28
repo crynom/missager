@@ -29,6 +29,12 @@ CREATE TABLE IF NOT EXISTS sightings (
     PRIMARY KEY (source, source_id)
 );
 CREATE INDEX IF NOT EXISTS sightings_paper ON sightings(paper_key);
+CREATE TABLE IF NOT EXISTS tags (            -- every tag a source has used, before filtering
+    source      TEXT NOT NULL,
+    tag         TEXT NOT NULL,
+    first_seen  TEXT NOT NULL,
+    PRIMARY KEY (source, tag)
+);
 """
 
 
@@ -38,6 +44,21 @@ def connect(path: Path) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     return conn
+
+
+def record_tags(conn: sqlite3.Connection, tags: dict[str, set[str]]) -> dict[str, set[str]]:
+    """Remember every tag a source has used, kept posts or not; return the ones never
+    seen before. A source's first run returns nothing: with no history, all are "new"."""
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    fresh = {}
+    with conn:
+        for source, found in tags.items():
+            seen = {r[0] for r in conn.execute("SELECT tag FROM tags WHERE source = ?", (source,))}
+            if seen and found - seen:
+                fresh[source] = found - seen
+            conn.executemany("INSERT OR IGNORE INTO tags (source, tag, first_seen) VALUES (?,?,?)",
+                             [(source, t, now) for t in found])
+    return fresh
 
 
 def save(conn: sqlite3.Connection, items: list[Item]) -> tuple[int, int]:

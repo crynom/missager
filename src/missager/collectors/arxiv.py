@@ -6,11 +6,10 @@ import httpx
 from ..models import Item
 
 API = "https://export.arxiv.org/api/query"
-CATEGORIES = ["cs.CL", "cs.AI", "cs.IR"]
 
 
-def collect(client: httpx.Client, max_results: int = 200) -> list[Item]:
-    query = " OR ".join(f"cat:{c}" for c in CATEGORIES)
+def collect(client: httpx.Client, categories: list[str], max_results: int = 200) -> list[Item]:
+    query = " OR ".join(f"cat:{c}" for c in categories)
     resp = client.get(API, params={
         "search_query": query,
         "sortBy": "submittedDate",
