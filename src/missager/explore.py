@@ -37,8 +37,8 @@ def pick_explore(items: list[PoolItem], k: int, rng: random.Random) -> list[tupl
     being among the picks under your policy (e.g. k / len(items) for uniform sampling).
     Use only `rng` for randomness, so re-running the same day gives the same picks.
     """
-    # TODO(human)
-    raise NotImplementedError
+    
+    return [(item, k / len(items)) for item in rng.sample(items, k)]
 
 
 def choose(conn: sqlite3.Connection, n: int, k: int, day: str) -> list[tuple[PoolItem, float]]:
@@ -51,6 +51,9 @@ def choose(conn: sqlite3.Connection, n: int, k: int, day: str) -> list[tuple[Poo
         picks = pick_explore(items, min(k, len(items)), rng)
     except NotImplementedError:
         print("  explore: pick_explore() not written yet, no explore slots today")
+        return []
+    except Exception as exc:  # a bug in the policy must not take the whole digest down
+        print(f"  explore: pick_explore() failed ({type(exc).__name__}: {exc}), no explore slots today")
         return []
     keys = [it.features.key for it, _ in picks]
     if len(set(keys)) != len(keys) or any(not (0 < p <= 1) for _, p in picks):
