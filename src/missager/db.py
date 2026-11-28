@@ -34,6 +34,15 @@ CREATE TABLE IF NOT EXISTS cards (           -- extractive card per paper, built
     card        TEXT NOT NULL,               -- JSON: contributions, key_result, limitations, from_pdf
     built_at    TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS votes (           -- every tap in the viewer, append-only
+    paper_key   TEXT NOT NULL,
+    vote        TEXT NOT NULL,               -- up / down / later / clear (= undo)
+    at          TEXT NOT NULL,               -- when it was tapped (ISO, from the phone)
+    digest      TEXT,                        -- generated_at of the digest it was shown in
+    rank        INTEGER,                     -- position in that digest, 1 = top
+    imported_at TEXT NOT NULL,
+    PRIMARY KEY (paper_key, at)
+);
 CREATE TABLE IF NOT EXISTS tags (            -- every tag a source has used, before filtering
     source      TEXT NOT NULL,
     tag         TEXT NOT NULL,
@@ -49,6 +58,37 @@ def connect(path: Path) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     return conn
+
+
+VALID_VOTES = {"up", "down", "later", "clear"}
+
+
+def import_votes(conn: sqlite3.Connection, export: dict) -> tuple[int, int, int]:
+    """Store events from the viewer's "Copy votes" JSON. Returns (new, already had, rejected).
+    Re-importing the same export is harmless: (paper, tap time) identifies an event."""
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    new = dup = bad = 0
+    with conn:
+        for e in export.get("events", []):
+            if not (isinstance(e, dict) and e.get("vote") in VALID_VOTES
+                    and isinstance(e.get("key"), str) and isinstance(e.get("at"), str)):
+                bad += 1
+                continue
+            rank = e.get("rank") if isinstance(e.get("rank"), int) else None
+            cur = conn.execute(
+                "INSERT OR IGNORE INTO votes (paper_key, vote, at, digest, rank, imported_at)"
+                " VALUES (?,?,?,?,?,?)", (e["key"], e["vote"], e["at"], e.get("digest"), rank, now))
+            new += cur.rowcount
+            dup += 1 - cur.rowcount
+    return new, dup, bad
+
+
+def current_votes(conn: sqlite3.Connection) -> dict[str, str]:
+    """Each paper's latest vote, with undone votes ("clear") dropped."""
+    latest: dict[str, str] = {}
+    for key, vote in conn.execute("SELECT paper_key, vote FROM votes ORDER BY at"):
+        latest[key] = vote
+    return {k: v for k, v in latest.items() if v != "clear"}
 
 
 def has_card(conn: sqlite3.Connection, key: str) -> bool:

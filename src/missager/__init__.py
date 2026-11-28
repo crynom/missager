@@ -1,6 +1,9 @@
 """Missager: daily paper triage feed."""
 
 import argparse
+import json
+import sys
+from collections import Counter
 from pathlib import Path
 
 import httpx
@@ -92,8 +95,11 @@ def make_digest(conn, cfg: dict, n: int, cache_dir: Path, out_dir: Path) -> None
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="missager")
-    parser.add_argument("command", choices=["collect", "rank", "cards", "digest", "daily"],
-                        help="daily = collect, then digest")
+    parser.add_argument("command", choices=["collect", "rank", "cards", "digest", "daily",
+                                            "import-votes"],
+                        help="daily = collect, then digest; import-votes reads the viewer's "
+                             "'Copy votes' JSON from --file (default: stdin)")
+    parser.add_argument("--file", type=Path, help="votes JSON for import-votes")
     parser.add_argument("--db", type=Path, default=Path("data/missager.db"))
     parser.add_argument("--only", choices=list(COLLECTORS), action="append")
     parser.add_argument("-n", type=int, default=15, help="how many papers (rank/cards/digest)")
@@ -114,6 +120,13 @@ def main() -> None:
         collect(conn, cfg, args.only)
     elif args.command == "digest":
         make_digest(conn, cfg, args.n, cache_dir, args.out)
+    elif args.command == "import-votes":
+        raw = args.file.read_text(encoding="utf-8") if args.file else sys.stdin.read()
+        new, dup, bad = db.import_votes(conn, json.loads(raw))
+        counts = Counter(db.current_votes(conn).values())
+        print(f"{new} new events, {dup} already imported, {bad} rejected; "
+              f"current: {counts.get('up', 0)} up, {counts.get('down', 0)} down, "
+              f"{counts.get('later', 0)} later")
     elif args.command == "daily":
         collect(conn, cfg, args.only)
         make_digest(conn, cfg, args.n, cache_dir, args.out)
