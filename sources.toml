@@ -14,6 +14,24 @@ meta_ai = "https://engineering.fb.com/category/ai-research/feed/"
 # "owner/repo" entries whose releases you want as cards, e.g. "langchain-ai/langgraph".
 repos = []
 
+[tags]
+# Card tags: name = what it means. These are the definitions; the rules that apply them are
+# in src/missager/tagging.py (the 8B model couldn't apply these texts reliably by itself).
+# The one part you tune here is the work keyword list below. A paper can get several or none.
+frontier = "Pushes the state of the art in AI capabilities: new frontier models, scaling, training or reasoning methods, or results from the major labs (OpenAI, Google DeepMind, Anthropic, Meta FAIR)."
+work = "Directly useful for my job: text embeddings and retrieval, LLM agents and agent frameworks (LangGraph-style orchestration, tool use, memory), or web scraping and monitoring pipelines."
+implementable = "Something I could realistically build or reproduce on my own: code is released or the method is simple, and it runs on a single consumer GPU or through an API, without large-scale training."
+
+[tag_rules]
+# "work" = any of these in the title or abstract. Each matches at a word start with any
+# ending ("rerank" also finds "reranking"); case doesn't matter. Edit to match your job.
+work_keywords = [
+    "LLM agent", "language agent", "agentic", "multi-agent", "coding agent", "computer-use",
+    "computer-using", "web agent", "tool use", "tool-use", "MCP", "agent harness",
+    "agent framework", "context management", "retrieval", "RAG", "embedding model",
+    "text embedding", "rerank", "scraping", "scraper", "crawl", "monitoring",
+]
+
 [llm]
 # Local Ollama model that picks each card's headline sentence among the extracted ones.
 # If it's unreachable, cards fall back to the rules alone. Set enabled = false to skip it.

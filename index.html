@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Missager</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --text: #1c1c1a; --muted: #6b6b66; --line: #e4e4df;
+    --accent: #2f5fd0; --chip: #eef1f8; --chip-on: #2f5fd0; --chip-on-text: #ffffff;
+    --frontier: #8a3ffc; --work: #0e7c66; --implementable: #b25c00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --card: #1e1e1c; --text: #ecebe6; --muted: #a2a19a; --line: #33332f;
+      --accent: #8fb0ff; --chip: #2a2d36; --chip-on: #8fb0ff; --chip-on-text: #141413;
+      --frontier: #c39bff; --work: #4fd1b4; --implementable: #ffb35c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 20px 16px 8px; max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 16px 4px; max-width: 760px; margin: 0 auto; }
+  .filters button { border: 0; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px;
+                    background: var(--chip); color: var(--text); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-text); }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px 48px; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+            padding: 16px; margin: 12px 0; overflow-wrap: anywhere; }
+  article h2 { font-size: 17px; line-height: 1.35; margin: 0 0 4px; }
+  article h2 a { color: inherit; text-decoration: none; }
+  article h2 a:hover { text-decoration: underline; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+         border: 1px solid currentColor; }
+  .tag.frontier { color: var(--frontier); } .tag.work { color: var(--work); }
+  .tag.implementable { color: var(--implementable); }
+  .slot { margin-top: 10px; }
+  .slot h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+             margin: 0 0 2px; }
+  .slot ul { margin: 0; padding-left: 18px; }
+  .slot li { margin: 3px 0; font-size: 15px; }
+  .slot.result li { font-weight: 500; }
+  .none { color: var(--muted); font-size: 14px; font-style: italic; }
+  .links { display: flex; gap: 14px; margin-top: 12px; font-size: 14px; }
+  .links a { color: var(--accent); }
+  .empty, .error { color: var(--muted); text-align: center; padding: 40px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Missager</h1>
+  <div class="sub" id="sub">Loading today's digest…</div>
+</header>
+<nav class="filters" id="filters" aria-label="Filter by tag"></nav>
+<main id="list"></main>
+
+<script>
+  // Everything from the digest is inserted with textContent, never innerHTML:
+  // paper text is third-party content.
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const SLOTS = [["key_result", "Key result", "result"], ["contributions", "Contributions", ""],
+                 ["limitations", "Limitations", ""]];
+  let digest = null, active = "all";
+
+  function signalsLine(p) {
+    const s = p.signals || {}, bits = [];
+    bits.push(p.age_days < 1 ? "today" : `${Math.round(p.age_days)}d ago`);
+    if (p.authors && p.authors.length)
+      bits.push(p.authors[0] + (p.n_authors > 1 ? " et al." : ""));
+    if (s.upvotes != null) bits.push(`${s.upvotes} upvotes`);
+    if (s.lab) bits.push(`${s.lab} blog`);
+    if ((s.sources || []).length > 1) bits.push(`${s.sources.length} sources`);
+    return bits.join(" · ");
+  }
+
+  function card(p) {
+    const a = el("article");
+    const h = el("h2"), link = el("a", null, p.title);
+    link.href = p.url; link.target = "_blank"; link.rel = "noopener";
+    h.append(link); a.append(h, el("div", "meta", signalsLine(p)));
+    if (p.tags && p.tags.length) {
+      const t = el("div", "tags");
+      p.tags.forEach(name => t.append(el("span", `tag ${name}`, name)));
+      a.append(t);
+    }
+    for (const [key, label, extra] of SLOTS) {
+      const items = (p.card || {})[key] || [], box = el("section", `slot ${extra}`);
+      box.append(el("h3", null, label));
+      if (items.length) {
+        const ul = el("ul");
+        items.forEach(s => ul.append(el("li", null, s)));
+        box.append(ul);
+      } else {
+        box.append(el("div", "none", key === "limitations" ? "None stated" : "Not found"));
+      }
+      a.append(box);
+    }
+    const links = el("div", "links");
+    for (const [label, url] of [["Paper", p.url], ["PDF", p.pdf_url], ["Code", p.code_url]]) {
+      if (!url) continue;
+      const l = el("a", null, label); l.href = url; l.target = "_blank"; l.rel = "noopener";
+      links.append(l);
+    }
+    a.append(links);
+    return a;
+  }
+
+  function render() {
+    const list = document.getElementById("list");
+    list.replaceChildren();
+    const shown = digest.papers.filter(p => active === "all" || (p.tags || []).includes(active));
+    if (!shown.length) list.append(el("div", "empty", "No papers with this tag today."));
+    shown.forEach(p => list.append(card(p)));
+    document.querySelectorAll("#filters button").forEach(b =>
+      b.setAttribute("aria-pressed", String(b.dataset.tag === active)));
+  }
+
+  function filters() {
+    const nav = document.getElementById("filters");
+    for (const name of ["all", ...(digest.tags || [])]) {
+      const count = name === "all" ? digest.papers.length
+        : digest.papers.filter(p => (p.tags || []).includes(name)).length;
+      const b = el("button", null, `${name} ${count}`);
+      b.dataset.tag = name;
+      b.addEventListener("click", () => { active = name; render(); });
+      nav.append(b);
+    }
+  }
+
+  fetch("digest/latest.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => {
+      digest = d;
+      const when = new Date(d.generated_at);
+      document.getElementById("sub").textContent =
+        `${d.papers.length} papers · updated ${when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`;
+      filters(); render();
+    })
+    .catch(() => {
+      document.getElementById("sub").textContent = "";
+      document.getElementById("list").append(el("div", "error", "Couldn't load today's digest."));
+    });
+</script>
+</body>
+</html>

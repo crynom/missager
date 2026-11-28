@@ -11,3 +11,6 @@ wheels/
 
 # local data
 data/
+
+# local tooling
+.claude/

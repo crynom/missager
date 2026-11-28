@@ -5,7 +5,7 @@ from pathlib import Path
 
 import httpx
 
-from . import arxiv_html, cards, config, db, llm, pdfs, scoring
+from . import arxiv_html, cards, config, db, digest, llm, pdfs, scoring
 from .collectors import arxiv, github, hf_daily, labs
 
 # Filled by the labs collector with every tag it sees, before filtering.
@@ -60,30 +60,12 @@ def build_cards(conn, client: httpx.Client, n: int, cache_dir: Path, cfg: dict) 
               f"  {f.title[:56]}")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(prog="missager")
-    parser.add_argument("command", choices=["collect", "rank", "cards"])
-    parser.add_argument("--db", type=Path, default=Path("data/missager.db"))
-    parser.add_argument("--only", choices=list(COLLECTORS), action="append")
-    parser.add_argument("-n", type=int, default=15, help="how many cards to show (rank)")
-    args = parser.parse_args()
+HEADERS = {"User-Agent": "missager/0.1 (personal research digest)"}
 
-    conn = db.connect(args.db)
-    if args.command == "cards":
-        with httpx.Client(headers={"User-Agent": "missager/0.1 (personal research digest)"},
-                          timeout=30, follow_redirects=True) as client:
-            build_cards(conn, client, args.n, args.db.parent / "fulltext", config.load())
-        return
-    if args.command == "rank":
-        for s, f in scoring.rank(conn, args.n):
-            where = f"lab:{f.lab}" if f.lab else ("hf" if f.on_hf else "arxiv")
-            print(f"{s:6.2f}  {f.age_days:5.1f}d  {where:20}  {f.title[:80]}")
-        return
 
-    cfg = config.load()
-    headers = {"User-Agent": "missager/0.1 (personal research digest)"}
-    with httpx.Client(headers=headers, timeout=30, follow_redirects=True) as client:
-        for name in args.only or COLLECTORS:
+def collect(conn, cfg: dict, only: list[str] | None = None) -> None:
+    with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as client:
+        for name in only or COLLECTORS:
             try:
                 items = COLLECTORS[name](client, cfg)
             except httpx.HTTPError as exc:
@@ -94,3 +76,44 @@ def main() -> None:
             print(f"{name}: {len(items)} fetched, {new} new, {merged} already known")
         for source, tags in db.record_tags(conn, tags_seen).items():
             print(f"  NEW TAG on {source}: {', '.join(sorted(tags))}  (check filters.py)")
+
+
+def make_digest(conn, cfg: dict, n: int, cache_dir: Path, out_dir: Path) -> None:
+    """Cards for the top n (built only where missing), tags, then the JSON the viewer reads."""
+    with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as client:
+        build_cards(conn, client, n, cache_dir, cfg)
+    model = _headline_chooser(cfg)  # same model, reused for tagging; None = rules-only tags
+    result = digest.build(conn, n, model, cfg.get("tags", {}),
+                          cfg.get("tag_rules", {}).get("work_keywords", []), cache_dir)
+    tagged = sum(bool(p["tags"]) for p in result["papers"])
+    for p in digest.write(result, out_dir):
+        print(f"wrote {p}  ({len(result['papers'])} papers, {tagged} with tags)")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="missager")
+    parser.add_argument("command", choices=["collect", "rank", "cards", "digest", "daily"],
+                        help="daily = collect, then digest")
+    parser.add_argument("--db", type=Path, default=Path("data/missager.db"))
+    parser.add_argument("--only", choices=list(COLLECTORS), action="append")
+    parser.add_argument("-n", type=int, default=15, help="how many papers (rank/cards/digest)")
+    parser.add_argument("--out", type=Path, default=Path("digest"), help="where digest JSON goes")
+    args = parser.parse_args()
+
+    conn = db.connect(args.db)
+    cfg = config.load()
+    cache_dir = args.db.parent / "fulltext"
+    if args.command == "cards":
+        with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as client:
+            build_cards(conn, client, args.n, cache_dir, cfg)
+    elif args.command == "rank":
+        for s, f in scoring.rank(conn, args.n):
+            where = f"lab:{f.lab}" if f.lab else ("hf" if f.on_hf else "arxiv")
+            print(f"{s:6.2f}  {f.age_days:5.1f}d  {where:20}  {f.title[:80]}")
+    elif args.command == "collect":
+        collect(conn, cfg, args.only)
+    elif args.command == "digest":
+        make_digest(conn, cfg, args.n, cache_dir, args.out)
+    elif args.command == "daily":
+        collect(conn, cfg, args.only)
+        make_digest(conn, cfg, args.n, cache_dir, args.out)
