@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS votes (           -- every tap in the viewer, append-
     at          TEXT NOT NULL,               -- when it was tapped (ISO, from the phone)
     digest      TEXT,                        -- generated_at of the digest it was shown in
     rank        INTEGER,                     -- position in that digest, 1 = top
+    explore     INTEGER,                     -- 1 if shown as an explore pick
+    explore_p   REAL,                        -- its probability of having been picked
     imported_at TEXT NOT NULL,
     PRIMARY KEY (paper_key, at)
 );
@@ -57,7 +59,22 @@ def connect(path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    _add_missing_columns(conn)
     return conn
+
+
+# Columns added after a table first shipped. CREATE TABLE IF NOT EXISTS leaves an existing
+# table as it was, so databases created earlier get these added here, once.
+_LATER_COLUMNS = {"votes": [("explore", "INTEGER"), ("explore_p", "REAL")]}
+
+
+def _add_missing_columns(conn: sqlite3.Connection) -> None:
+    for table, cols in _LATER_COLUMNS.items():
+        have = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+        for name, decl in cols:
+            if name not in have:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {decl}")
+    conn.commit()
 
 
 VALID_VOTES = {"up", "down", "later", "clear"}
@@ -75,9 +92,12 @@ def import_votes(conn: sqlite3.Connection, export: dict) -> tuple[int, int, int]
                 bad += 1
                 continue
             rank = e.get("rank") if isinstance(e.get("rank"), int) else None
+            explore_p = e.get("explore_p") if isinstance(e.get("explore_p"), (int, float)) else None
             cur = conn.execute(
-                "INSERT OR IGNORE INTO votes (paper_key, vote, at, digest, rank, imported_at)"
-                " VALUES (?,?,?,?,?,?)", (e["key"], e["vote"], e["at"], e.get("digest"), rank, now))
+                "INSERT OR IGNORE INTO votes (paper_key, vote, at, digest, rank, explore, explore_p,"
+                " imported_at) VALUES (?,?,?,?,?,?,?,?)",
+                (e["key"], e["vote"], e["at"], e.get("digest"), rank,
+                 int(bool(e.get("explore"))), explore_p, now))
             new += cur.rowcount
             dup += 1 - cur.rowcount
     return new, dup, bad

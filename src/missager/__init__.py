@@ -4,11 +4,12 @@ import argparse
 import json
 import sys
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
 
-from . import arxiv_html, cards, config, db, digest, llm, pdfs, scoring
+from . import arxiv_html, cards, config, db, digest, explore, llm, pdfs, scoring
 from .collectors import arxiv, github, hf_daily, labs
 
 # Filled by the labs collector with every tag it sees, before filtering.
@@ -35,11 +36,11 @@ def _headline_chooser(cfg: dict):
     return model
 
 
-def build_cards(conn, client: httpx.Client, n: int, cache_dir: Path, cfg: dict) -> None:
-    """Cards for the top-n ranked papers that don't have one yet.
+def build_cards(conn, client: httpx.Client, targets: list, cache_dir: Path, cfg: dict) -> None:
+    """Cards for the given papers (scoring.Features) that don't have one yet.
     Full text: arXiv HTML first (small, sectioned), PDF as fallback, abstract as last resort."""
     model = _headline_chooser(cfg)
-    for s, f in scoring.rank(conn, n):
+    for f in targets:
         if db.has_card(conn, f.key):
             continue
         row = conn.execute("SELECT abstract, pdf_url FROM papers WHERE key = ?", (f.key,)).fetchone()
@@ -82,15 +83,19 @@ def collect(conn, cfg: dict, only: list[str] | None = None) -> None:
 
 
 def make_digest(conn, cfg: dict, n: int, cache_dir: Path, out_dir: Path) -> None:
-    """Cards for the top n (built only where missing), tags, then the JSON the viewer reads."""
+    """Top n plus explore picks: cards (built only where missing), tags, then the JSON."""
+    day = datetime.now(timezone.utc).date().isoformat()
+    picks = explore.choose(conn, n, cfg.get("explore", {}).get("k", 0), day)
+    targets = [f for _, f in scoring.rank(conn, n)] + [it.features for it, _ in picks]
     with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as client:
-        build_cards(conn, client, n, cache_dir, cfg)
+        build_cards(conn, client, targets, cache_dir, cfg)
     model = _headline_chooser(cfg)  # same model, reused for tagging; None = rules-only tags
     result = digest.build(conn, n, model, cfg.get("tags", {}),
-                          cfg.get("tag_rules", {}).get("work_keywords", []), cache_dir)
+                          cfg.get("tag_rules", {}).get("work_keywords", []), cache_dir, picks)
     tagged = sum(bool(p["tags"]) for p in result["papers"])
     for p in digest.write(result, out_dir):
-        print(f"wrote {p}  ({len(result['papers'])} papers, {tagged} with tags)")
+        print(f"wrote {p}  ({len(result['papers'])} papers incl. {len(picks)} explore, "
+              f"{tagged} with tags)")
 
 
 def main() -> None:
@@ -111,7 +116,7 @@ def main() -> None:
     cache_dir = args.db.parent / "fulltext"
     if args.command == "cards":
         with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as client:
-            build_cards(conn, client, args.n, cache_dir, cfg)
+            build_cards(conn, client, [f for _, f in scoring.rank(conn, args.n)], cache_dir, cfg)
     elif args.command == "rank":
         for s, f in scoring.rank(conn, args.n):
             where = f"lab:{f.lab}" if f.lab else ("hf" if f.on_hf else "arxiv")

@@ -32,6 +32,11 @@ work_keywords = [
     "text embedding", "rerank", "scraping", "scraper", "crawl", "monitoring",
 ]
 
+[explore]
+# Papers from below the main cut shown each day, marked "Explore", so your votes also reach
+# papers the ranking would never show (see src/missager/explore.py). 0 turns it off.
+k = 2
+
 [llm]
 # Local Ollama model that picks each card's headline sentence among the extracted ones.
 # If it's unreachable, cards fall back to the rules alone. Set enabled = false to skip it.

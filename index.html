@@ -50,6 +50,9 @@
   .links { display: flex; gap: 14px; margin-top: 12px; font-size: 14px; }
   .links a { color: var(--accent); }
   .empty, .error { color: var(--muted); text-align: center; padding: 40px 0; }
+  article.explore { border-style: dashed; }
+  .explore-note { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 4px;
+                  text-transform: uppercase; letter-spacing: .04em; }
   .votes { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .votes button { flex: 1 1 0; min-width: 92px; border: 1px solid var(--line); border-radius: 10px;
                   padding: 8px 6px; font: inherit; font-size: 14px; background: transparent;
@@ -111,7 +114,9 @@
   function vote(p, rank, v) {
     const next = currentVote(p.key) === v ? "clear" : v;
     events.push({ key: p.key, vote: next, at: new Date().toISOString(),
-                  digest: digest.generated_at, rank });
+                  digest: digest.generated_at, rank,
+                  // explore picks carry their selection probability, for unbiased evaluation
+                  explore: !!p.explore, explore_p: p.explore ? p.explore_p : null });
     if (!saveEvents(events)) document.getElementById("copy-status").textContent =
       "This browser won't save votes; copy them before leaving.";
     render(); updateFooter();
@@ -148,7 +153,9 @@
   }
 
   function card(p, rank) {
-    const a = el("article");
+    const a = el("article", p.explore ? "explore" : null);
+    if (p.explore)
+      a.append(el("div", "explore-note", `Explore · ranked #${p.ranked_at}, outside today's top list`));
     const h = el("h2"), link = el("a", null, p.title);
     link.href = p.url; link.target = "_blank"; link.rel = "noopener";
     h.append(link); a.append(h, el("div", "meta", signalsLine(p)));

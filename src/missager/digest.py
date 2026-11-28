@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import cards, db, pdfs, scoring, tagging
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # 2: ranked_at, explore, explore_p per paper
 
 # Display-only cleanup of LaTeX left in abstracts and arXiv HTML ("21\%~\rightarrow~56\%",
 # "256times256", "\leq 10B"). The DB keeps the verbatim text; only the digest is tidied.
@@ -77,9 +77,15 @@ def tag_papers(conn: sqlite3.Connection, papers: list[dict], cards_by_key: dict,
 
 
 def build(conn: sqlite3.Connection, n: int, model=None, tag_defs: dict | None = None,
-          work_keywords: list[str] | None = None, cache_dir: Path | None = None) -> dict:
+          work_keywords: list[str] | None = None, cache_dir: Path | None = None,
+          explore_picks: list | None = None) -> dict:
+    """The top n, then any explore picks ((explore.PoolItem, probability) pairs) after them.
+    Every entry says whether it is an explore pick and where it sits in the full ranking,
+    so votes can later be told apart: liked-because-shown-first vs. liked-anyway."""
+    main = [(score, f, i + 1, None) for i, (score, f) in enumerate(scoring.rank(conn, n))]
+    extra = [(it.score, it.features, it.rank, p) for it, p in (explore_picks or [])]
     papers, cards_by_key = [], {}
-    for score, f in scoring.rank(conn, n):
+    for score, f, ranked_at, explore_p in main + extra:
         row = conn.execute(
             "SELECT url, pdf_url, code_url, authors, published FROM papers WHERE key = ?",
             (f.key,)).fetchone()
@@ -103,6 +109,9 @@ def build(conn: sqlite3.Connection, n: int, model=None, tag_defs: dict | None = 
             "card": {k: [clean(s) for s in card.get(k, [])]
                      for k in ("contributions", "key_result", "limitations")},
             "card_source": card.get("via", "none"),  # html / pdf / abstract / none
+            "ranked_at": ranked_at,  # position in the full ranking (explore picks: below n)
+            "explore": explore_p is not None,
+            "explore_p": round(explore_p, 6) if explore_p is not None else None,
         })
     tag_papers(conn, papers, cards_by_key, model, work_keywords or [], cache_dir)
     return {
