@@ -29,6 +29,11 @@ CREATE TABLE IF NOT EXISTS sightings (
     PRIMARY KEY (source, source_id)
 );
 CREATE INDEX IF NOT EXISTS sightings_paper ON sightings(paper_key);
+CREATE TABLE IF NOT EXISTS cards (           -- extractive card per paper, built once
+    paper_key   TEXT PRIMARY KEY REFERENCES papers(key),
+    card        TEXT NOT NULL,               -- JSON: contributions, key_result, limitations, from_pdf
+    built_at    TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS tags (            -- every tag a source has used, before filtering
     source      TEXT NOT NULL,
     tag         TEXT NOT NULL,
@@ -44,6 +49,17 @@ def connect(path: Path) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     return conn
+
+
+def has_card(conn: sqlite3.Connection, key: str) -> bool:
+    return conn.execute("SELECT 1 FROM cards WHERE paper_key = ?", (key,)).fetchone() is not None
+
+
+def save_card(conn: sqlite3.Connection, key: str, card: dict) -> None:
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with conn:
+        conn.execute("INSERT OR REPLACE INTO cards (paper_key, card, built_at) VALUES (?,?,?)",
+                     (key, json.dumps(card), now))
 
 
 def record_tags(conn: sqlite3.Connection, tags: dict[str, set[str]]) -> dict[str, set[str]]:
