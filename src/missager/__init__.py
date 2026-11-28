@@ -5,7 +5,7 @@ from pathlib import Path
 
 import httpx
 
-from . import arxiv_html, cards, config, db, pdfs, scoring
+from . import arxiv_html, cards, config, db, llm, pdfs, scoring
 from .collectors import arxiv, github, hf_daily, labs
 
 # Filled by the labs collector with every tag it sees, before filtering.
@@ -20,9 +20,22 @@ COLLECTORS = {
 }
 
 
-def build_cards(conn, client: httpx.Client, n: int, cache_dir: Path) -> None:
+def _headline_chooser(cfg: dict):
+    """The LLM's pick_headline, bound to a paper later; None if disabled or unreachable."""
+    llm_cfg = cfg.get("llm", {})
+    if not llm_cfg.get("enabled", False):
+        return None
+    model = llm.Ollama(llm_cfg.get("url", llm.DEFAULT_URL), llm_cfg.get("model", llm.DEFAULT_MODEL))
+    if not model.available():
+        print(f"  llm: {model.model} not reachable at {model.url}, using rules only")
+        return None
+    return model
+
+
+def build_cards(conn, client: httpx.Client, n: int, cache_dir: Path, cfg: dict) -> None:
     """Cards for the top-n ranked papers that don't have one yet.
     Full text: arXiv HTML first (small, sectioned), PDF as fallback, abstract as last resort."""
+    model = _headline_chooser(cfg)
     for s, f in scoring.rank(conn, n):
         if db.has_card(conn, f.key):
             continue
@@ -36,10 +49,11 @@ def build_cards(conn, client: httpx.Client, n: int, cache_dir: Path) -> None:
             path = pdfs.fetch(client, f.key, pdf_url, cache_dir)
             if path:
                 body, via = pdfs.text(path), "pdf"
-        card = cards.build(abstract, body)
+        chooser = (lambda cands, t=f.title, a=abstract: model.pick_headline(t, a, cands)) if model else None
+        card = cards.build(abstract, body, chooser)
         db.save_card(conn, f.key, card.to_dict() | {"via": via})
         filled = sum(bool(getattr(card, k)) for k in ("contributions", "key_result", "limitations"))
-        print(f"  {via:8} {filled}/3 slots  {f.title[:70]}")
+        print(f"  {via:8} {filled}/3 slots  result:{card.key_result_by:5}  {f.title[:62]}")
 
 
 def main() -> None:
@@ -54,7 +68,7 @@ def main() -> None:
     if args.command == "cards":
         with httpx.Client(headers={"User-Agent": "missager/0.1 (personal research digest)"},
                           timeout=30, follow_redirects=True) as client:
-            build_cards(conn, client, args.n, args.db.parent / "fulltext")
+            build_cards(conn, client, args.n, args.db.parent / "fulltext", config.load())
         return
     if args.command == "rank":
         for s, f in scoring.rank(conn, args.n):

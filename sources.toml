@@ -13,3 +13,10 @@ meta_ai = "https://engineering.fb.com/category/ai-research/feed/"
 [github]
 # "owner/repo" entries whose releases you want as cards, e.g. "langchain-ai/langgraph".
 repos = []
+
+[llm]
+# Local Ollama model that picks each card's headline sentence among the extracted ones.
+# If it's unreachable, cards fall back to the rules alone. Set enabled = false to skip it.
+enabled = true
+url = "http://localhost:11434"
+model = "qwen3:8b"

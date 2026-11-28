@@ -9,6 +9,7 @@ itself a signal: a paper with no stated limitations deserves a raised eyebrow.
 """
 
 import re
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 
 MAX_SENTENCES = 3
@@ -21,6 +22,7 @@ class Card:
     key_result: list[str] = field(default_factory=list)
     limitations: list[str] = field(default_factory=list)
     from_pdf: bool = False  # False = built from the abstract only
+    key_result_by: str = "rules"  # "llm" when a chooser picked among the rules' candidates
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -182,9 +184,13 @@ def contributions(abstract: str, intro: str) -> list[str]:
     return _pick([s for s in pool if _CONTRIB_VERB.search(s) and not _is_result(s)])
 
 
-def key_result(abstract: str, intro: str = "", results: str = "") -> list[str]:
-    """Up to 2 sentences that carry a real figure AND say what it shows.
-    Ranked by how many figures they hold; the abstract wins ties (it states the headline)."""
+CANDIDATES = 10  # how many ranked result sentences a chooser (the LLM) gets to pick from
+
+
+def key_result_candidates(abstract: str, intro: str = "", results: str = "",
+                          n: int = CANDIDATES) -> list[str]:
+    """Sentences that carry a real figure AND say what it shows, best-ranked first.
+    Ranked by figures, deltas and result words; the abstract wins ties (it states the headline)."""
     def strength(s: str, bonus: float) -> float:
         figures = min(4, len(_FIGURE.findall(s)))  # capped: a table in prose isn't a headline
         deltas = min(3, len(_DELTA.findall(s)))  # "+8.9 on DUDE", "over the SFT baseline"
@@ -196,7 +202,23 @@ def key_result(abstract: str, intro: str = "", results: str = "") -> list[str]:
             if _FIGURE.search(s) and (_RESULT.search(s) or len(_FIGURE.findall(s)) >= 2):
                 cands.append((strength(s, bonus), s))
     cands.sort(key=lambda c: c[0], reverse=True)
-    return _pick([s for _, s in cands], 2)
+    return _pick([s for _, s in cands], n)
+
+
+# A chooser gets the ranked candidates and returns indices into them (best first),
+# or None to fall back to the rules' own top 2. See llm.Ollama.pick_headline.
+Chooser = Callable[[list[str]], "list[int] | None"]
+
+
+def key_result(abstract: str, intro: str = "", results: str = "",
+               chooser: Chooser | None = None) -> tuple[list[str], str]:
+    """Up to 2 headline sentences, and who picked them: "llm" or "rules"."""
+    cands = key_result_candidates(abstract, intro, results)
+    if chooser and len(cands) > 1:
+        picks = chooser(cands)
+        if picks:
+            return [cands[i] for i in picks[:2]], "llm"
+    return cands[:2], "rules"
 
 
 def limitations(sections: dict[str, str], main_text: str) -> list[str]:
@@ -218,10 +240,12 @@ def limitations(sections: dict[str, str], main_text: str) -> list[str]:
     return _pick([s for s in own(pool) if _LIMIT.search(s)])
 
 
-def build(abstract: str, raw_pdf_text: str | None) -> Card:
-    """Card from the full text when we have it; abstract-only otherwise (lab posts, failed fetches)."""
+def build(abstract: str, raw_pdf_text: str | None, chooser: Chooser | None = None) -> Card:
+    """Card from the full text when we have it; abstract-only otherwise (lab posts, failed fetches).
+    `chooser`, if given, picks the key result among the rules' candidates (e.g. a local LLM)."""
     if not raw_pdf_text:
-        return Card(contributions=contributions(abstract, ""), key_result=key_result(abstract))
+        result, by = key_result(abstract, chooser=chooser)
+        return Card(contributions=contributions(abstract, ""), key_result=result, key_result_by=by)
     secs = split_sections(raw_pdf_text)
     # Everything before references/appendix: where a run-in "Limitations." paragraph can sit.
     cut = re.search(r"^\s*(?:[0-9A-Z]{1,2}\.?\s+)?(References|Appendix)\s*$", raw_pdf_text,
@@ -229,10 +253,12 @@ def build(abstract: str, raw_pdf_text: str | None) -> Card:
     main_text = raw_pdf_text[: cut.start()] if cut else raw_pdf_text
     # Our stored abstract (from HF/arXiv metadata) is cleaner than the PDF's; prefer it.
     abstract = abstract or secs.get("abstract", "")
+    result, by = key_result(abstract, secs.get("introduction", ""),
+                            secs.get("result", "") + secs.get("experiment", ""), chooser)
     return Card(
         contributions=contributions(abstract, secs.get("introduction", "")),
-        key_result=key_result(abstract, secs.get("introduction", ""),
-                              secs.get("result", "") + secs.get("experiment", "")),
+        key_result=result,
+        key_result_by=by,
         limitations=limitations(secs, main_text),
         from_pdf=True,
     )
