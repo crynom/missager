@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-11-29T08:22:56+00:00",
+ "generated_at": "2026-11-29T23:36:31+00:00",
  "tags": [
   "frontier",
   "implementable",
@@ -21,16 +21,16 @@
    ],
    "n_authors": 7,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.742,
+   "age_days": 5.0,
+   "score": 0.76,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 15,
-    "comments": 4,
-    "github_stars": 2347
+    "upvotes": 17,
+    "comments": 5,
+    "github_stars": 2357
    },
    "tags": [
     "implementable",
@@ -69,15 +69,15 @@
    ],
    "n_authors": 76,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.706,
+   "age_days": 5.0,
+   "score": 0.702,
    "signals": {
     "sources": [
      "hf_daily"
     ],
-    "upvotes": 115,
+    "upvotes": 116,
     "comments": 4,
-    "github_stars": 111
+    "github_stars": 114
    },
    "tags": [
     "implementable",
@@ -117,15 +117,15 @@
    ],
    "n_authors": 4,
    "published": "2026-11-23T00:00:00.000Z",
-   "age_days": 6.3,
-   "score": 0.69,
+   "age_days": 7.0,
+   "score": 0.689,
    "signals": {
     "sources": [
      "hf_daily"
     ],
     "upvotes": 76,
     "comments": 5,
-    "github_stars": 63
+    "github_stars": 70
    },
    "tags": [
     "frontier"
@@ -150,49 +150,6 @@
    "explore_p": null
   },
   {
-   "key": "arxiv:2611.34420",
-   "title": "DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding",
-   "url": "https://huggingface.co/papers/2611.34420",
-   "pdf_url": "https://arxiv.org/pdf/2611.34420",
-   "code_url": "https://github.com/mossbee/DocSEAM",
-   "authors": [
-    "Hoang-Nhat Nguyen",
-    "Chen Change Loy"
-   ],
-   "n_authors": 2,
-   "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.682,
-   "signals": {
-    "sources": [
-     "arxiv",
-     "hf_daily"
-    ],
-    "upvotes": 29,
-    "comments": 4,
-    "github_stars": 23
-   },
-   "tags": [
-    "implementable"
-   ],
-   "card": {
-    "contributions": [
-     "First, we identify pagination sensitivity as a symptom in conventional document VLMs and design a controlled re-pagination diagnostic to measure it.",
-     "Second, we propose DocSEAM, a simple post-encoder module that introduces the inductive bias of local cross-page context into multi-page document representations via center-anchored attention and directional salience gates.",
-     "Third, we design an effective two-stage training strategy in which DocSEAM is first warmed up on supervised cross-page alignment tasks and then frozen during downstream fine-tuning, allowing the learned cross-page prior to transfer seamlessly across diverse tasks."
-    ],
-    "key_result": [
-     "DocSEAM achieves state-of-the-art results among the evaluated open-weight models (≤10B) on five multi-page document VQA benchmarks, improves cross-page span localization by 20.8 points over the SFT baseline, and reduces the pagination penalty to 0.8 and 0.7 points on MMLongBench-Doc and LongDocURL, respectively.",
-     "After a supervised cross-page warm-up and multi-page fine-tuning with DocSEAM frozen, our 9B-parameter model achieves state-of-the-art results among the evaluated open-weight models of up to 10B parameters on five multi-page document VQA benchmarks."
-    ],
-    "limitations": []
-   },
-   "card_source": "html",
-   "ranked_at": 4,
-   "explore": false,
-   "explore_p": null
-  },
-  {
    "key": "arxiv:2611.34923",
    "title": "Mixture-of-Loops Transformer",
    "url": "https://huggingface.co/papers/2611.34923",
@@ -206,16 +163,16 @@
    ],
    "n_authors": 6,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
+   "age_days": 5.0,
    "score": 0.679,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 78,
+    "upvotes": 83,
     "comments": 2,
-    "github_stars": 114
+    "github_stars": 131
    },
    "tags": [
     "frontier"
@@ -236,6 +193,49 @@
     ]
    },
    "card_source": "pdf",
+   "ranked_at": 4,
+   "explore": false,
+   "explore_p": null
+  },
+  {
+   "key": "arxiv:2611.34420",
+   "title": "DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding",
+   "url": "https://huggingface.co/papers/2611.34420",
+   "pdf_url": "https://arxiv.org/pdf/2611.34420",
+   "code_url": "https://github.com/mossbee/DocSEAM",
+   "authors": [
+    "Hoang-Nhat Nguyen",
+    "Chen Change Loy"
+   ],
+   "n_authors": 2,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 5.0,
+   "score": 0.678,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 30,
+    "comments": 4,
+    "github_stars": 23
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "First, we identify pagination sensitivity as a symptom in conventional document VLMs and design a controlled re-pagination diagnostic to measure it.",
+     "Second, we propose DocSEAM, a simple post-encoder module that introduces the inductive bias of local cross-page context into multi-page document representations via center-anchored attention and directional salience gates.",
+     "Third, we design an effective two-stage training strategy in which DocSEAM is first warmed up on supervised cross-page alignment tasks and then frozen during downstream fine-tuning, allowing the learned cross-page prior to transfer seamlessly across diverse tasks."
+    ],
+    "key_result": [
+     "DocSEAM achieves state-of-the-art results among the evaluated open-weight models (≤10B) on five multi-page document VQA benchmarks, improves cross-page span localization by 20.8 points over the SFT baseline, and reduces the pagination penalty to 0.8 and 0.7 points on MMLongBench-Doc and LongDocURL, respectively.",
+     "After a supervised cross-page warm-up and multi-page fine-tuning with DocSEAM frozen, our 9B-parameter model achieves state-of-the-art results among the evaluated open-weight models of up to 10B parameters on five multi-page document VQA benchmarks."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
    "ranked_at": 5,
    "explore": false,
    "explore_p": null
@@ -254,15 +254,15 @@
    ],
    "n_authors": 9,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.666,
+   "age_days": 5.0,
+   "score": 0.664,
    "signals": {
     "sources": [
      "hf_daily"
     ],
-    "upvotes": 58,
+    "upvotes": 60,
     "comments": 5,
-    "github_stars": 16
+    "github_stars": 17
    },
    "tags": [
     "implementable",
@@ -287,6 +287,52 @@
    "explore_p": null
   },
   {
+   "key": "arxiv:2611.34929",
+   "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
+   "url": "https://huggingface.co/papers/2611.34929",
+   "pdf_url": "https://arxiv.org/pdf/2611.34929",
+   "code_url": "https://github.com/White-YC/pixelmatte",
+   "authors": [
+    "Baihan Yang",
+    "Xin Lin",
+    "Yufan Wei",
+    "Baiang Li"
+   ],
+   "n_authors": 8,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 5.0,
+   "score": 0.649,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 21,
+    "comments": 4,
+    "github_stars": 100
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We introduce PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers to image matting by reusing the backbone’s native patch embedding for spatially aligned image and trimap conditioning.",
+     "It needs no VAE, condition encoder or adapter, predicts the matte in a single step, and works even for a pure text-to-image backbone (PRXPixel ) without paired image-to-image pretraining.",
+     "We propose two lightweight calibration modules: LayerShift, learned per-layer shifts that adjust regional opacity levels inside the frozen backbone, and the High-Pass Refiner, a small high-pass-constrained residual network that sharpens boundary transitions."
+    ],
+    "key_result": [
+     "Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K.",
+     "With two pixel diffusion backbones, PixelMatte achieves state-of-the-art results on P3M-500-NP and AM-2K, reducing the SAD of RenderMatte from 6.2 to 4.3 and from 6.5 to 4.4, and competitive results on AIM-500 and RenderMatte-2K."
+    ],
+    "limitations": [
+     "PixelMatte inherits visual priors learned primarily for image synthesis, which may not fully capture the opacity characteristics of challenging materials: we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
+     "Our calibration modules, which are trained separately for each backbone, improve regional opacity and boundary transitions but do not resolve every such error.",
+     "Although direct pixel-space prediction removes the compressed latent representation and its decoder, it does not remove the limitations of generative pretraining or of matting supervision."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 7,
+   "explore": false,
+   "explore_p": null
+  },
+  {
    "key": "arxiv:2611.34575",
    "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
    "url": "https://huggingface.co/papers/2611.34575",
@@ -300,14 +346,14 @@
    ],
    "n_authors": 108,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.653,
+   "age_days": 5.0,
+   "score": 0.648,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 85,
+    "upvotes": 86,
     "comments": 2,
     "github_stars": 29
    },
@@ -329,53 +375,52 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 7,
+   "ranked_at": 8,
    "explore": false,
    "explore_p": null
   },
   {
-   "key": "arxiv:2611.34929",
-   "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
-   "url": "https://huggingface.co/papers/2611.34929",
-   "pdf_url": "https://arxiv.org/pdf/2611.34929",
-   "code_url": "https://github.com/White-YC/pixelmatte",
+   "key": "arxiv:2611.34852",
+   "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+   "url": "https://huggingface.co/papers/2611.34852",
+   "pdf_url": "https://arxiv.org/pdf/2611.34852",
+   "code_url": "https://github.com/ZJU-REAL/DRBenchPro",
    "authors": [
-    "Baihan Yang",
-    "Xin Lin",
-    "Yufan Wei",
-    "Baiang Li"
+    "Han Huang",
+    "Yuchen Yan",
+    "Xingyu Wu",
+    "Yijun Li"
    ],
    "n_authors": 8,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.647,
+   "age_days": 5.0,
+   "score": 0.643,
    "signals": {
     "sources": [
+     "arxiv",
      "hf_daily"
     ],
-    "upvotes": 21,
-    "comments": 4,
-    "github_stars": 72
+    "upvotes": 28,
+    "comments": 3,
+    "github_stars": 22
    },
-   "tags": [],
+   "tags": [
+    "implementable"
+   ],
    "card": {
     "contributions": [
-     "We introduce PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers to image matting by reusing the backbone’s native patch embedding for spatially aligned image and trimap conditioning.",
-     "It needs no VAE, condition encoder or adapter, predicts the matte in a single step, and works even for a pure text-to-image backbone (PRXPixel ) without paired image-to-image pretraining.",
-     "We propose two lightweight calibration modules: LayerShift, learned per-layer shifts that adjust regional opacity levels inside the frozen backbone, and the High-Pass Refiner, a small high-pass-constrained residual network that sharpens boundary transitions."
+     "We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target.",
+     "We further propose topology-aware metrics that aggregate edge-level judgments bottom-up over the reference tree.",
+     "We propose topology-aware breadth and depth metrics, together with overall coverage, to distinguish coverage across research directions from progression along related knowledge chains, supported by human-consistency and stability analyses."
     ],
     "key_result": [
-     "Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K.",
-     "With two pixel diffusion backbones, PixelMatte achieves state-of-the-art results on P3M-500-NP and AM-2K, reducing the SAD of RenderMatte from 6.2 to 4.3 and from 6.5 to 4.4, and competitive results on AIM-500 and RenderMatte-2K."
+     "Evaluating 16 deep research agents reveals different strengths in breadth and depth, with the best-performing agent reaching 57.04% overall coverage.",
+     "The strongest evaluated agent, Claude Opus 5, achieves 57.04% overall coverage, followed by Grok 4.5 at 50.98%, leaving substantial room for improvement even among frontier agents."
     ],
-    "limitations": [
-     "PixelMatte inherits visual priors learned primarily for image synthesis, which may not fully capture the opacity characteristics of challenging materials: we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
-     "Our calibration modules, which are trained separately for each backbone, improve regional opacity and boundary transitions but do not resolve every such error.",
-     "Although direct pixel-space prediction removes the compressed latent representation and its decoder, it does not remove the limitations of generative pretraining or of matting supervision."
-    ]
+    "limitations": []
    },
    "card_source": "html",
-   "ranked_at": 8,
+   "ranked_at": 9,
    "explore": false,
    "explore_p": null
   },
@@ -391,8 +436,8 @@
    ],
    "n_authors": 2,
    "published": "2026-11-23T00:00:00.000Z",
-   "age_days": 6.3,
-   "score": 0.646,
+   "age_days": 7.0,
+   "score": 0.643,
    "signals": {
     "sources": [
      "hf_daily"
@@ -417,7 +462,7 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 9,
+   "ranked_at": 10,
    "explore": false,
    "explore_p": null
   },
@@ -435,15 +480,15 @@
    ],
    "n_authors": 6,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.642,
+   "age_days": 5.0,
+   "score": 0.638,
    "signals": {
     "sources": [
      "hf_daily"
     ],
     "upvotes": 26,
     "comments": 2,
-    "github_stars": 2940
+    "github_stars": 2942
    },
    "tags": [
     "implementable",
@@ -465,7 +510,7 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 10,
+   "ranked_at": 11,
    "explore": false,
    "explore_p": null
   },
@@ -483,8 +528,8 @@
    ],
    "n_authors": 6,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.64,
+   "age_days": 5.0,
+   "score": 0.635,
    "signals": {
     "sources": [
      "arxiv",
@@ -511,7 +556,7 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 11,
+   "ranked_at": 12,
    "explore": false,
    "explore_p": null
   },
@@ -529,8 +574,8 @@
    ],
    "n_authors": 15,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.639,
+   "age_days": 5.0,
+   "score": 0.634,
    "signals": {
     "sources": [
      "arxiv",
@@ -560,7 +605,7 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 12,
+   "ranked_at": 13,
    "explore": false,
    "explore_p": null
   },
@@ -578,15 +623,15 @@
    ],
    "n_authors": 7,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.633,
+   "age_days": 5.0,
+   "score": 0.63,
    "signals": {
     "sources": [
      "hf_daily"
     ],
-    "upvotes": 47,
+    "upvotes": 49,
     "comments": 3,
-    "github_stars": 51
+    "github_stars": 52
    },
    "tags": [
     "frontier"
@@ -604,7 +649,7 @@
     "limitations": []
    },
    "card_source": "html",
-   "ranked_at": 13,
+   "ranked_at": 14,
    "explore": false,
    "explore_p": null
   },
@@ -622,8 +667,8 @@
    ],
    "n_authors": 9,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.632,
+   "age_days": 5.0,
+   "score": 0.63,
    "signals": {
     "sources": [
      "arxiv",
@@ -631,7 +676,7 @@
     ],
     "upvotes": 29,
     "comments": 2,
-    "github_stars": 55
+    "github_stars": 63
    },
    "tags": [
     "implementable",
@@ -648,53 +693,6 @@
      "On ST-Bench, it ranks second with the best aesthetics and competitive cross-shot consistency."
     ],
     "limitations": []
-   },
-   "card_source": "html",
-   "ranked_at": 14,
-   "explore": false,
-   "explore_p": null
-  },
-  {
-   "key": "arxiv:2611.33925",
-   "title": "Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures",
-   "url": "https://huggingface.co/papers/2611.33925",
-   "pdf_url": "https://arxiv.org/pdf/2611.33925",
-   "code_url": "https://github.com/aim-uofa/WorldReforge",
-   "authors": [
-    "Zhiyue Zhao",
-    "Mingyu Liu",
-    "Bolin Zhang",
-    "Liyang Li"
-   ],
-   "n_authors": 10,
-   "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.3,
-   "score": 0.617,
-   "signals": {
-    "sources": [
-     "arxiv",
-     "hf_daily"
-    ],
-    "upvotes": 14,
-    "comments": 3,
-    "github_stars": 14
-   },
-   "tags": [
-    "implementable"
-   ],
-   "card": {
-    "contributions": [
-     "We present WorldReforge, which teaches world models what happens when manipulation goes wrong.",
-     "We construct the Reforge dataset of 62k simulated trajectories by perturbing reference grasps in position, orientation, and closure timing, recording each resulting push, slip, or failed pickup with ground-truth object pose, contact, and surface points.",
-     "We find that this happy-path bias is severe."
-    ],
-    "key_result": [
-     "On Cosmos3 Nano, WorldReforge reduces object trajectory error by 28.2% overall and by 35.0% on unseen objects, and it lowers the error in predicting how two actions' outcomes diverge by 43.3%.",
-     "Cosmos3 Nano WorldReforge achieves the lowest errors on all four motion metrics."
-    ],
-    "limitations": [
-     "Training and Reforge-Eval share some object assets but no trajectories or initial states."
-    ]
    },
    "card_source": "html",
    "ranked_at": 15,
@@ -715,8 +713,8 @@
    ],
    "n_authors": 12,
    "published": "2026-11-25T16:44:16Z",
-   "age_days": 3.7,
-   "score": 0.151,
+   "age_days": 4.3,
+   "score": 0.146,
    "signals": {
     "sources": [
      "arxiv"
@@ -742,7 +740,7 @@
    "card_source": "html",
    "ranked_at": 163,
    "explore": true,
-   "explore_p": 0.006431
+   "explore_p": 0.006472
   },
   {
    "key": "arxiv:2611.34275",
@@ -758,8 +756,8 @@
    ],
    "n_authors": 5,
    "published": "2026-11-25T12:34:48Z",
-   "age_days": 3.8,
-   "score": 0.149,
+   "age_days": 4.5,
+   "score": 0.144,
    "signals": {
     "sources": [
      "arxiv"
@@ -784,7 +782,7 @@
    "card_source": "html",
    "ranked_at": 218,
    "explore": true,
-   "explore_p": 0.006431
+   "explore_p": 0.006472
   }
  ]
 }
