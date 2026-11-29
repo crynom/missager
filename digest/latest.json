@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-11-28T22:48:58+00:00",
+ "generated_at": "2026-11-29T08:22:56+00:00",
  "tags": [
   "frontier",
   "implementable",
@@ -21,16 +21,16 @@
    ],
    "n_authors": 7,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.739,
+   "age_days": 4.3,
+   "score": 0.742,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 12,
+    "upvotes": 15,
     "comments": 4,
-    "github_stars": 2346
+    "github_stars": 2347
    },
    "tags": [
     "implementable",
@@ -69,15 +69,15 @@
    ],
    "n_authors": 76,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.708,
+   "age_days": 4.3,
+   "score": 0.706,
    "signals": {
     "sources": [
      "hf_daily"
     ],
-    "upvotes": 113,
+    "upvotes": 115,
     "comments": 4,
-    "github_stars": 106
+    "github_stars": 111
    },
    "tags": [
     "implementable",
@@ -117,15 +117,15 @@
    ],
    "n_authors": 4,
    "published": "2026-11-23T00:00:00.000Z",
-   "age_days": 6.0,
-   "score": 0.687,
+   "age_days": 6.3,
+   "score": 0.69,
    "signals": {
     "sources": [
      "hf_daily"
     ],
-    "upvotes": 73,
+    "upvotes": 76,
     "comments": 5,
-    "github_stars": 53
+    "github_stars": 63
    },
    "tags": [
     "frontier"
@@ -161,16 +161,16 @@
    ],
    "n_authors": 2,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.683,
+   "age_days": 4.3,
+   "score": 0.682,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 28,
+    "upvotes": 29,
     "comments": 4,
-    "github_stars": 22
+    "github_stars": 23
    },
    "tags": [
     "implementable"
@@ -206,16 +206,16 @@
    ],
    "n_authors": 6,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.68,
+   "age_days": 4.3,
+   "score": 0.679,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 76,
+    "upvotes": 78,
     "comments": 2,
-    "github_stars": 108
+    "github_stars": 114
    },
    "tags": [
     "frontier"
@@ -254,15 +254,15 @@
    ],
    "n_authors": 9,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.668,
+   "age_days": 4.3,
+   "score": 0.666,
    "signals": {
     "sources": [
      "hf_daily"
     ],
     "upvotes": 58,
     "comments": 5,
-    "github_stars": 15
+    "github_stars": 16
    },
    "tags": [
     "implementable",
@@ -300,16 +300,16 @@
    ],
    "n_authors": 108,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.654,
+   "age_days": 4.3,
+   "score": 0.653,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 82,
+    "upvotes": 85,
     "comments": 2,
-    "github_stars": 28
+    "github_stars": 29
    },
    "tags": [
     "frontier"
@@ -334,6 +334,52 @@
    "explore_p": null
   },
   {
+   "key": "arxiv:2611.34929",
+   "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
+   "url": "https://huggingface.co/papers/2611.34929",
+   "pdf_url": "https://arxiv.org/pdf/2611.34929",
+   "code_url": "https://github.com/White-YC/pixelmatte",
+   "authors": [
+    "Baihan Yang",
+    "Xin Lin",
+    "Yufan Wei",
+    "Baiang Li"
+   ],
+   "n_authors": 8,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.647,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 21,
+    "comments": 4,
+    "github_stars": 72
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We introduce PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers to image matting by reusing the backbone’s native patch embedding for spatially aligned image and trimap conditioning.",
+     "It needs no VAE, condition encoder or adapter, predicts the matte in a single step, and works even for a pure text-to-image backbone (PRXPixel ) without paired image-to-image pretraining.",
+     "We propose two lightweight calibration modules: LayerShift, learned per-layer shifts that adjust regional opacity levels inside the frozen backbone, and the High-Pass Refiner, a small high-pass-constrained residual network that sharpens boundary transitions."
+    ],
+    "key_result": [
+     "Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K.",
+     "With two pixel diffusion backbones, PixelMatte achieves state-of-the-art results on P3M-500-NP and AM-2K, reducing the SAD of RenderMatte from 6.2 to 4.3 and from 6.5 to 4.4, and competitive results on AIM-500 and RenderMatte-2K."
+    ],
+    "limitations": [
+     "PixelMatte inherits visual priors learned primarily for image synthesis, which may not fully capture the opacity characteristics of challenging materials: we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
+     "Our calibration modules, which are trained separately for each backbone, improve regional opacity and boundary transitions but do not resolve every such error.",
+     "Although direct pixel-space prediction removes the compressed latent representation and its decoder, it does not remove the limitations of generative pretraining or of matting supervision."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 8,
+   "explore": false,
+   "explore_p": null
+  },
+  {
    "key": "arxiv:2611.31619",
    "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
    "url": "https://huggingface.co/papers/2611.31619",
@@ -345,13 +391,13 @@
    ],
    "n_authors": 2,
    "published": "2026-11-23T00:00:00.000Z",
-   "age_days": 6.0,
-   "score": 0.648,
+   "age_days": 6.3,
+   "score": 0.646,
    "signals": {
     "sources": [
      "hf_daily"
     ],
-    "upvotes": 59,
+    "upvotes": 60,
     "comments": 5,
     "github_stars": 11
    },
@@ -371,7 +417,7 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 8,
+   "ranked_at": 9,
    "explore": false,
    "explore_p": null
   },
@@ -389,15 +435,15 @@
    ],
    "n_authors": 6,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.644,
+   "age_days": 4.3,
+   "score": 0.642,
    "signals": {
     "sources": [
      "hf_daily"
     ],
-    "upvotes": 25,
+    "upvotes": 26,
     "comments": 2,
-    "github_stars": 2935
+    "github_stars": 2940
    },
    "tags": [
     "implementable",
@@ -419,7 +465,7 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 9,
+   "ranked_at": 10,
    "explore": false,
    "explore_p": null
   },
@@ -437,8 +483,8 @@
    ],
    "n_authors": 6,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.643,
+   "age_days": 4.3,
+   "score": 0.64,
    "signals": {
     "sources": [
      "arxiv",
@@ -465,7 +511,7 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 10,
+   "ranked_at": 11,
    "explore": false,
    "explore_p": null
   },
@@ -483,14 +529,14 @@
    ],
    "n_authors": 15,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.641,
+   "age_days": 4.3,
+   "score": 0.639,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 36,
+    "upvotes": 37,
     "comments": 3,
     "github_stars": 9
    },
@@ -514,52 +560,6 @@
     ]
    },
    "card_source": "html",
-   "ranked_at": 11,
-   "explore": false,
-   "explore_p": null
-  },
-  {
-   "key": "arxiv:2611.34929",
-   "title": "High-Fidelity Image Matting with Pixel-Space Diffusion Transformers",
-   "url": "https://huggingface.co/papers/2611.34929",
-   "pdf_url": "https://arxiv.org/pdf/2611.34929",
-   "code_url": "https://github.com/White-YC/pixelmatte",
-   "authors": [
-    "Baihan Yang",
-    "Xin Lin",
-    "Yufan Wei",
-    "Baiang Li"
-   ],
-   "n_authors": 8,
-   "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.638,
-   "signals": {
-    "sources": [
-     "hf_daily"
-    ],
-    "upvotes": 21,
-    "comments": 4,
-    "github_stars": 40
-   },
-   "tags": [],
-   "card": {
-    "contributions": [
-     "We introduce PixelMatte, a framework that adapts pretrained pixel-space diffusion transformers to image matting by reusing the backbone’s native patch embedding for spatially aligned image and trimap conditioning.",
-     "It needs no VAE, condition encoder or adapter, predicts the matte in a single step, and works even for a pure text-to-image backbone (PRXPixel ) without paired image-to-image pretraining.",
-     "We propose two lightweight calibration modules: LayerShift, learned per-layer shifts that adjust regional opacity levels inside the frozen backbone, and the High-Pass Refiner, a small high-pass-constrained residual network that sharpens boundary transitions."
-    ],
-    "key_result": [
-     "Experiments across four benchmarks and two distinct pixel diffusion backbones demonstrate substantial improvements over existing methods, reducing SAD and gradient errors by 24-44% relative to RenderMatte on P3M-500-NP and AM-2K, while achieving competitive performance on AIM-500 and RenderMatte-2K.",
-     "With two pixel diffusion backbones, PixelMatte achieves state-of-the-art results on P3M-500-NP and AM-2K, reducing the SAD of RenderMatte from 6.2 to 4.3 and from 6.5 to 4.4, and competitive results on AIM-500 and RenderMatte-2K."
-    ],
-    "limitations": [
-     "PixelMatte inherits visual priors learned primarily for image synthesis, which may not fully capture the opacity characteristics of challenging materials: we observe residual low-amplitude alpha in saturated regions on RM-2K and noise-seed sensitivity for some transparent objects on AIM-500.",
-     "Our calibration modules, which are trained separately for each backbone, improve regional opacity and boundary transitions but do not resolve every such error.",
-     "Although direct pixel-space prediction removes the compressed latent representation and its decoder, it does not remove the limitations of generative pretraining or of matting supervision."
-    ]
-   },
-   "card_source": "html",
    "ranked_at": 12,
    "explore": false,
    "explore_p": null
@@ -578,15 +578,15 @@
    ],
    "n_authors": 7,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.635,
+   "age_days": 4.3,
+   "score": 0.633,
    "signals": {
     "sources": [
      "hf_daily"
     ],
     "upvotes": 47,
     "comments": 3,
-    "github_stars": 48
+    "github_stars": 51
    },
    "tags": [
     "frontier"
@@ -622,16 +622,16 @@
    ],
    "n_authors": 9,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
-   "score": 0.631,
+   "age_days": 4.3,
+   "score": 0.632,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 27,
+    "upvotes": 29,
     "comments": 2,
-    "github_stars": 51
+    "github_stars": 55
    },
    "tags": [
     "implementable",
@@ -668,16 +668,16 @@
    ],
    "n_authors": 10,
    "published": "2026-11-25T00:00:00.000Z",
-   "age_days": 4.0,
+   "age_days": 4.3,
    "score": 0.617,
    "signals": {
     "sources": [
      "arxiv",
      "hf_daily"
     ],
-    "upvotes": 13,
+    "upvotes": 14,
     "comments": 3,
-    "github_stars": 13
+    "github_stars": 14
    },
    "tags": [
     "implementable"
@@ -702,87 +702,87 @@
    "explore_p": null
   },
   {
-   "key": "arxiv:2611.34603",
-   "title": "VisualMontage: Manipulating the Beliefs of Vision-Language Agents with Authentic Image Sequences",
-   "url": "https://arxiv.org/abs/2611.34603v1",
-   "pdf_url": "https://arxiv.org/pdf/2611.34603v1",
+   "key": "arxiv:2611.34680",
+   "title": "Neural Rendering Compiler: Generative Video Models as Programmable Renderers",
+   "url": "https://arxiv.org/abs/2611.34680v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.34680v1",
    "code_url": null,
    "authors": [
-    "Jinwei Hu",
-    "Lai Wei",
-    "Zhuoyun Li",
-    "Youcheng Sun"
+    "Yuxia Zhu",
+    "Xinglong Xu",
+    "Hao Liang",
+    "Linzhuang Sun"
    ],
-   "n_authors": 6,
-   "published": "2026-11-25T15:57:55Z",
-   "age_days": 3.3,
-   "score": 0.154,
+   "n_authors": 12,
+   "published": "2026-11-25T16:44:16Z",
+   "age_days": 3.7,
+   "score": 0.151,
    "signals": {
     "sources": [
      "arxiv"
     ]
    },
    "tags": [
-    "implementable",
-    "work"
+    "implementable"
    ],
    "card": {
     "contributions": [
-     "We further propose VisualMontage, a multi-agent framework for simulating such attacks through narrative planning, image selection and ordering, and caption assignment under iterative review.",
-     "We further find that images alone outperform full-sequence feeds in our modality comparison, yet text makes social-media feeds more natural in model-based evaluations across multiple domains.",
-     "We propose an automated multi-agent framework that coordinates narrative planning, visual composition, and faithful captioning through iterative review to induce false beliefs from authentic source material."
+     "We present Neural Rendering Compiler (NeurCo), which automatically probes frozen video models to construct model-specific capability manuals describing which semantic requirements they can reliably satisfy.",
+     "We introduce VComBench, a benchmark of 380 compositional, multi-requirement tasks spanning text-to-video, image-to-video, and reference-to-video generation.",
+     "We introduce Neural Rendering Compiler (NeurCo), which treats frozen video models as black-box rendering backends."
     ],
     "key_result": [
-     "Using identical attack feeds across models without victim-specific optimization, we demonstrate cross-model transferability, achieving mean attack success rates of 61.93% for proprietary models and 68.71% for open-weight models.",
-     "Even after downstream review, residual attack success rates range from 35.3% to 76.7% across the evaluated configurations."
+     "NeurCo improves requirement satisfaction from 46.8% to 52.3% on Wan and from 66.5% to 69.3% on Minimax H3, and achieves further gains when combined with prompt enhancers, including on Seedance 2.5."
     ],
     "limitations": [
-     "However, the evaluation remains limited to controlled simulations, leaving long-term effects in real social networks untested.",
-     "Conditional ASR peaks at 15 items, yet only 9.86% of construction attempts produce an independently valid success.",
-     "Nevertheless, attack success is only one requirement for plausible social-media exposure."
+     "Additional rewriting does not consistently improve on operator-only compilation.",
+     "Both strategies satisfy all six requirements, capturing the temporal progression, whereas NeurCo (T) satisfies only three."
     ]
    },
    "card_source": "html",
-   "ranked_at": 176,
+   "ranked_at": 163,
    "explore": true,
    "explore_p": 0.006431
   },
   {
-   "key": "arxiv:2611.34623",
-   "title": "From Models to Services: Systematizing Security Assurance for Model-as-a-Service",
-   "url": "https://arxiv.org/abs/2611.34623v1",
-   "pdf_url": "https://arxiv.org/pdf/2611.34623v1",
+   "key": "arxiv:2611.34275",
+   "title": "LatentCP-DPO: Conformal Pessimism for DPO with Finite-Sample Guarantees",
+   "url": "https://arxiv.org/abs/2611.34275v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.34275v1",
    "code_url": null,
    "authors": [
-    "Jianming Zhou",
-    "Yang Luo",
-    "Guangpu Chen",
-    "Zhaoyu Chen"
+    "Hongwei Xu",
+    "Jingyi Liu",
+    "Vincent Y. F. Tan",
+    "Zai Yang"
    ],
-   "n_authors": 7,
-   "published": "2026-11-25T16:11:04Z",
-   "age_days": 3.3,
-   "score": 0.154,
+   "n_authors": 5,
+   "published": "2026-11-25T12:34:48Z",
+   "age_days": 3.8,
+   "score": 0.149,
    "signals": {
     "sources": [
      "arxiv"
     ]
    },
-   "tags": [],
+   "tags": [
+    "frontier"
+   ],
    "card": {
-    "contributions": [],
+    "contributions": [
+     "We first fit an initial (pilot) policy on a labeled pilot sample and use a separate labeled calibration sample to construct conformal prediction sets for observable preferences.",
+     "Specializing the LatentCP construction to preference models, we convert these prediction sets into uncertainty sets for latent relative rewards with finite-sample marginal coverage under suitable assumptions.",
+     "These sets induce a family of preference distributions."
+    ],
     "key_result": [
-     "The results show that 44.2% of the studies concentrate on behavioral integrity, while service integrity, availability and cost, and accountability together account for only 13.3%.",
-     "In red teaming estimated at more than 3,000 hours, no participant found a universal jailbreak against the protected prototype, and an improved version increased the refusal rate on production traffic by 0.38 percentage points with an inference overhead of 23.7%."
+     "Evaluated over three matched policy seeds and 3,000 test contexts on Nectar with Qwen3-8B (K=6), LatentCP-DPO reduces the average split-conformal ranking prediction-set size at a common requested coverage level by 2.78% relative to Pure DPO and 10.09% relative to the ROPO adaptation, while maintaining comparable pairwise accuracy (66.6% versus 66.5% for Pure DPO)."
     ],
     "limitations": [
-     "The corpus is not exhaustive, and its composition is affected by the search terms and venue priorities.",
-     "Recent studies are less completely collected, so the counts for 2025 and 2026 are lower (Section VIII), and the counts for less-studied directions such as G5 and [math] should be treated as lower bounds.",
-     "The percentages in this paper describe only this corpus and are intended to reflect the concentration of research effort."
+     "Our finite-sample upper bound on KL-regularized policy suboptimality separates policy-class approximation, conformal uncertainty, and optimization-sample estimation error, while a BT worst-case lower bound shows that conformal bias can persist as the label-free optimization sample grows."
     ]
    },
    "card_source": "html",
-   "ranked_at": 173,
+   "ranked_at": 218,
    "explore": true,
    "explore_p": 0.006431
   }
