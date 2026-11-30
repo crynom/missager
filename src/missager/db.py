@@ -45,6 +45,16 @@ CREATE TABLE IF NOT EXISTS votes (           -- every tap in the viewer, append-
     imported_at TEXT NOT NULL,
     PRIMARY KEY (paper_key, at)
 );
+CREATE TABLE IF NOT EXISTS shown (           -- every paper in every digest that was built
+    paper_key   TEXT NOT NULL,
+    digest      TEXT NOT NULL,               -- generated_at of that digest
+    day         TEXT NOT NULL,               -- its local calendar day (what repeats count)
+    rank        INTEGER NOT NULL,            -- position in that digest, 1 = top (as in votes)
+    ranked_at   INTEGER,                     -- position in the full ranking (explore: below n)
+    explore     INTEGER NOT NULL,            -- 1 if shown as an explore pick
+    PRIMARY KEY (paper_key, digest)
+);
+CREATE INDEX IF NOT EXISTS shown_day ON shown(day);
 CREATE TABLE IF NOT EXISTS tags (            -- every tag a source has used, before filtering
     source      TEXT NOT NULL,
     tag         TEXT NOT NULL,
@@ -109,6 +119,21 @@ def current_votes(conn: sqlite3.Connection) -> dict[str, str]:
     for key, vote in conn.execute("SELECT paper_key, vote FROM votes ORDER BY at"):
         latest[key] = vote
     return {k: v for k, v in latest.items() if v != "clear"}
+
+
+def record_shown(conn: sqlite3.Connection, digest: dict, day: str) -> int:
+    """Remember which papers a digest showed, so tomorrow's ranking knows what's a repeat.
+    Like the dated digest file, a day keeps only its last build: a rebuild replaces that
+    day's rows, so test builds and redone runs don't count papers nobody was shown.
+    Returns the rows written."""
+    with conn:
+        conn.execute("DELETE FROM shown WHERE day = ?", (day,))
+        cur = conn.executemany(
+            "INSERT OR IGNORE INTO shown (paper_key, digest, day, rank, ranked_at, explore)"
+            " VALUES (?,?,?,?,?,?)",
+            [(p["key"], digest["generated_at"], day, i, p.get("ranked_at"), int(bool(p.get("explore"))))
+             for i, p in enumerate(digest["papers"], 1)])
+    return cur.rowcount
 
 
 def has_card(conn: sqlite3.Connection, key: str) -> bool:

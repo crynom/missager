@@ -65,6 +65,7 @@ def build_cards(conn, client: httpx.Client, targets: list, cache_dir: Path, cfg:
 
 
 HEADERS = {"User-Agent": "missager/0.1 (personal research digest)"}
+PUBLISHED = Path("digest")  # the folder GitHub Pages serves; only builds here count as shown
 
 
 def collect(conn, cfg: dict, only: list[str] | None = None) -> None:
@@ -82,20 +83,29 @@ def collect(conn, cfg: dict, only: list[str] | None = None) -> None:
             print(f"  NEW TAG on {source}: {', '.join(sorted(tags))}  (check filters.py)")
 
 
-def make_digest(conn, cfg: dict, n: int, cache_dir: Path, out_dir: Path) -> None:
-    """Top n plus explore picks: cards (built only where missing), tags, then the JSON."""
-    day = datetime.now(timezone.utc).date().isoformat()
-    picks = explore.choose(conn, n, cfg.get("explore", {}).get("k", 0), day)
-    targets = [f for _, f in scoring.rank(conn, n)] + [it.features for it, _ in picks]
+def make_digest(conn, cfg: dict, n: int, cache_dir: Path, out_dir: Path, record: bool = True) -> None:
+    """Top n plus explore picks: cards (built only where missing), tags, then the JSON.
+    Everything uses one clock reading and one ranking, so cards are built for exactly the
+    papers the digest shows, even when the run crosses midnight."""
+    now = datetime.now(timezone.utc)
+    ranked = scoring.rank(conn, n, now)
+    picks = explore.choose(conn, n, cfg.get("explore", {}).get("k", 0), now)
+    targets = [f for _, f in ranked] + [it.features for it, _ in picks]
     with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as client:
         build_cards(conn, client, targets, cache_dir, cfg)
     model = _headline_chooser(cfg)  # same model, reused for tagging; None = rules-only tags
-    result = digest.build(conn, n, model, cfg.get("tags", {}),
-                          cfg.get("tag_rules", {}).get("work_keywords", []), cache_dir, picks)
+    result = digest.build(conn, ranked, model, cfg.get("tags", {}),
+                          cfg.get("tag_rules", {}).get("work_keywords", []), cache_dir, picks, now)
     tagged = sum(bool(p["tags"]) for p in result["papers"])
+    repeats = sum(p["times_shown"] > 0 for p in result["papers"])
     for p in digest.write(result, out_dir):
         print(f"wrote {p}  ({len(result['papers'])} papers incl. {len(picks)} explore, "
-              f"{tagged} with tags)")
+              f"{tagged} with tags, {repeats} shown on an earlier day)")
+    # After writing, so a run that fails halfway doesn't count as having shown anything.
+    if record:
+        db.record_shown(conn, result, result["day"])
+    else:
+        print(f"  not recorded as shown: {out_dir} isn't the published digest folder")
 
 
 def main() -> None:
@@ -108,7 +118,8 @@ def main() -> None:
     parser.add_argument("--db", type=Path, default=Path("data/missager.db"))
     parser.add_argument("--only", choices=list(COLLECTORS), action="append")
     parser.add_argument("-n", type=int, default=15, help="how many papers (rank/cards/digest)")
-    parser.add_argument("--out", type=Path, default=Path("digest"), help="where digest JSON goes")
+    parser.add_argument("--out", type=Path, default=PUBLISHED, help="where digest JSON goes; anywhere "
+                        "other than the default is a preview and isn't recorded as shown")
     args = parser.parse_args()
 
     conn = db.connect(args.db)
@@ -120,11 +131,13 @@ def main() -> None:
     elif args.command == "rank":
         for s, f in scoring.rank(conn, args.n):
             where = f"lab:{f.lab}" if f.lab else ("hf" if f.on_hf else "arxiv")
-            print(f"{s:6.2f}  {f.age_days:5.1f}d  {where:20}  {f.title[:80]}")
+            seen = f"seen {f.times_shown}d" if f.times_shown else ""
+            vote = f.vote or ""
+            print(f"{s:6.2f}  {f.age_days:5.1f}d  {where:20}  {seen:8} {vote:5}  {f.title[:80]}")
     elif args.command == "collect":
         collect(conn, cfg, args.only)
     elif args.command == "digest":
-        make_digest(conn, cfg, args.n, cache_dir, args.out)
+        make_digest(conn, cfg, args.n, cache_dir, args.out, args.out.resolve() == PUBLISHED.resolve())
     elif args.command == "import-votes":
         raw = args.file.read_text(encoding="utf-8") if args.file else sys.stdin.read()
         new, dup, bad = db.import_votes(conn, json.loads(raw))
@@ -134,4 +147,4 @@ def main() -> None:
               f"{counts.get('later', 0)} later")
     elif args.command == "daily":
         collect(conn, cfg, args.only)
-        make_digest(conn, cfg, args.n, cache_dir, args.out)
+        make_digest(conn, cfg, args.n, cache_dir, args.out, args.out.resolve() == PUBLISHED.resolve())

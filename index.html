@@ -51,6 +51,13 @@
   .links a { color: var(--accent); }
   .empty, .error { color: var(--muted); text-align: center; padding: 40px 0; }
   article.explore { border-style: dashed; }
+  article.collapsed { padding: 10px 16px; display: flex; gap: 10px; align-items: center; }
+  .collapsed-label { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  article.collapsed a { flex: 1; min-width: 0; color: var(--muted); font-size: 14px; text-decoration: none;
+                        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  article.collapsed button { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px;
+                             font: inherit; font-size: 13px; background: transparent; color: var(--text);
+                             cursor: pointer; }
   .explore-note { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 4px;
                   text-transform: uppercase; letter-spacing: .04em; }
   .votes { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
@@ -111,8 +118,15 @@
       if (events[i].key === key) return events[i].vote === "clear" ? null : events[i].vote;
     return null;
   };
-  function vote(p, rank, v) {
-    const next = currentVote(p.key) === v ? "clear" : v;
+  // The vote a paper had before its latest event: what Undo on a folded 👎 goes back to.
+  const voteBefore = key => {
+    const mine = events.filter(e => e.key === key);
+    const prev = mine.length > 1 ? mine[mine.length - 2].vote : null;
+    return prev === "clear" || prev === "down" ? null : prev;
+  };
+  // Tapping the active button again undoes it ("clear").
+  const vote = (p, rank, v) => record(p, rank, currentVote(p.key) === v ? "clear" : v);
+  function record(p, rank, next) {
     events.push({ key: p.key, vote: next, at: new Date().toISOString(),
                   digest: digest.generated_at, rank,
                   // explore picks carry their selection probability, for unbiased evaluation
@@ -149,16 +163,41 @@
     if (s.upvotes != null) bits.push(`${s.upvotes} upvotes`);
     if (s.lab) bits.push(`${s.lab} blog`);
     if ((s.sources || []).length > 1) bits.push(`${s.sources.length} sources`);
+    if (p.times_shown)
+      bits.push(`shown on ${p.times_shown} earlier day${p.times_shown === 1 ? "" : "s"}`);
     return bits.join(" · ");
   }
 
+  // Links come from third-party feeds: only http(s) becomes a link, never javascript: etc.
+  function link(text, url) {
+    const a = el("a", null, text);
+    try {
+      const u = new URL(url, location.href);
+      if (u.protocol === "https:" || u.protocol === "http:") {
+        a.href = u.href; a.target = "_blank"; a.rel = "noopener";
+      }
+    } catch { /* not a URL: plain text */ }
+    return a;
+  }
+
+  // A paper voted "Not for me" folds into one line right away; the backend stops ranking it
+  // once the votes are imported. Undo puts back the vote it had before (or none) and unfolds it.
+  function collapsed(p, rank) {
+    const a = el("article", "collapsed"), title = link(p.title, p.url);
+    const undo = el("button", null, "Undo");
+    undo.type = "button";
+    undo.addEventListener("click", () => record(p, rank, voteBefore(p.key) || "clear"));
+    a.append(el("span", "collapsed-label", "👎 Not for me"), title, undo);
+    return a;
+  }
+
   function card(p, rank) {
+    if (currentVote(p.key) === "down") return collapsed(p, rank);
     const a = el("article", p.explore ? "explore" : null);
     if (p.explore)
       a.append(el("div", "explore-note", `Explore · ranked #${p.ranked_at}, outside today's top list`));
-    const h = el("h2"), link = el("a", null, p.title);
-    link.href = p.url; link.target = "_blank"; link.rel = "noopener";
-    h.append(link); a.append(h, el("div", "meta", signalsLine(p)));
+    const h = el("h2");
+    h.append(link(p.title, p.url)); a.append(h, el("div", "meta", signalsLine(p)));
     if (p.tags && p.tags.length) {
       const t = el("div", "tags");
       p.tags.forEach(name => t.append(el("span", `tag ${name}`, name)));
@@ -178,9 +217,7 @@
     }
     const links = el("div", "links");
     for (const [label, url] of [["Paper", p.url], ["PDF", p.pdf_url], ["Code", p.code_url]]) {
-      if (!url) continue;
-      const l = el("a", null, label); l.href = url; l.target = "_blank"; l.rel = "noopener";
-      links.append(l);
+      if (url) links.append(link(label, url));
     }
     a.append(links);
     const votes = el("div", "votes"), mine = currentVote(p.key);

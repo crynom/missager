@@ -13,6 +13,7 @@ corrects for the fact that the policy, not chance alone, chose what got shown.
 import random
 import sqlite3
 from dataclasses import dataclass
+from datetime import datetime
 
 from . import scoring
 
@@ -24,9 +25,10 @@ class PoolItem:
     rank: int  # its position in the full ranking (16 = first paper below a 15-card digest)
 
 
-def pool(conn: sqlite3.Connection, n: int) -> list[PoolItem]:
-    """Every scored paper below the top n, in ranking order."""
-    ranked = scoring.rank(conn, 1_000_000)
+def pool(conn: sqlite3.Connection, n: int, now: datetime | None = None) -> list[PoolItem]:
+    """Every scored paper below the top n, in ranking order. Same rank() as the main list,
+    so 👎 papers and repeat_factor() apply here too and the probabilities stay right."""
+    ranked = scoring.rank(conn, 1_000_000, now)
     return [PoolItem(f, s, i + 1) for i, (s, f) in enumerate(ranked) if i >= n]
 
 
@@ -41,11 +43,14 @@ def pick_explore(items: list[PoolItem], k: int, rng: random.Random) -> list[tupl
     return [(item, k / len(items)) for item in rng.sample(items, k)]
 
 
-def choose(conn: sqlite3.Connection, n: int, k: int, day: str) -> list[tuple[PoolItem, float]]:
+def choose(conn: sqlite3.Connection, n: int, k: int, now: datetime) -> list[tuple[PoolItem, float]]:
     """Today's explore picks, or [] (with a notice) if the policy is missing or misbehaves."""
-    items = pool(conn, n)
-    if k <= 0 or not items:
+    if k <= 0:
         return []
+    items = pool(conn, n, now)
+    if not items:
+        return []
+    day = scoring.local_day(now)
     rng = random.Random(f"missager-explore-{day}")  # same day, same picks
     try:
         picks = pick_explore(items, min(k, len(items)), rng)

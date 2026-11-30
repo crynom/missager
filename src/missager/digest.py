@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import cards, db, pdfs, scoring, tagging
 
-SCHEMA_VERSION = 2  # 2: ranked_at, explore, explore_p per paper
+SCHEMA_VERSION = 3  # 2: ranked_at, explore, explore_p per paper; 3: day, times_shown
 
 # Display-only cleanup of LaTeX left in abstracts and arXiv HTML ("21\%~\rightarrow~56\%",
 # "256times256", "\leq 10B"). The DB keeps the verbatim text; only the digest is tidied.
@@ -76,13 +76,16 @@ def tag_papers(conn: sqlite3.Connection, papers: list[dict], cards_by_key: dict,
             db.save_card(conn, p["key"], card | {"tag_facts": facts})
 
 
-def build(conn: sqlite3.Connection, n: int, model=None, tag_defs: dict | None = None,
+def build(conn: sqlite3.Connection, ranked: list, model=None, tag_defs: dict | None = None,
           work_keywords: list[str] | None = None, cache_dir: Path | None = None,
-          explore_picks: list | None = None) -> dict:
-    """The top n, then any explore picks ((explore.PoolItem, probability) pairs) after them.
-    Every entry says whether it is an explore pick and where it sits in the full ranking,
-    so votes can later be told apart: liked-because-shown-first vs. liked-anyway."""
-    main = [(score, f, i + 1, None) for i, (score, f) in enumerate(scoring.rank(conn, n))]
+          explore_picks: list | None = None, now: datetime | None = None) -> dict:
+    """The ranked papers ((score, Features) pairs from scoring.rank), then any explore picks
+    ((explore.PoolItem, probability) pairs) after them. The caller ranks once and passes the
+    same list here that it built cards for. Every entry says whether it is an explore pick
+    and where it sits in the full ranking, so votes can later be told apart:
+    liked-because-shown-first vs. liked-anyway."""
+    now = now or datetime.now(timezone.utc)
+    main = [(score, f, i + 1, None) for i, (score, f) in enumerate(ranked)]
     extra = [(it.score, it.features, it.rank, p) for it, p in (explore_picks or [])]
     papers, cards_by_key = [], {}
     for score, f, ranked_at, explore_p in main + extra:
@@ -112,21 +115,24 @@ def build(conn: sqlite3.Connection, n: int, model=None, tag_defs: dict | None = 
             "ranked_at": ranked_at,  # position in the full ranking (explore picks: below n)
             "explore": explore_p is not None,
             "explore_p": round(explore_p, 6) if explore_p is not None else None,
+            "times_shown": f.times_shown,  # earlier days it was in a digest
         })
     tag_papers(conn, papers, cards_by_key, model, work_keywords or [], cache_dir)
     return {
         "schema": SCHEMA_VERSION,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": now.isoformat(timespec="seconds"),  # UTC; votes refer to it
+        "day": scoring.local_day(now),  # local calendar day: names the dated copy
         "tags": sorted(tag_defs or {}),
         "papers": papers,
     }
 
 
 def write(digest: dict, out_dir: Path) -> list[Path]:
-    """latest.json for the viewer, plus a dated copy so past digests can be compared later."""
+    """latest.json for the viewer, plus a dated copy so past digests can be compared later.
+    The copy is named by local day: a rebuild later the same day replaces it, the next day's
+    doesn't (by UTC date, a run at 00:30 overwrote the previous day's file)."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    day = digest["generated_at"][:10]
-    paths = [out_dir / "latest.json", out_dir / f"{day}.json"]
+    paths = [out_dir / "latest.json", out_dir / f"{digest['day']}.json"]
     text = json.dumps(digest, ensure_ascii=False, indent=1)
     for p in paths:
         p.write_text(text, encoding="utf-8")
