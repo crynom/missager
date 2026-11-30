@@ -147,8 +147,11 @@ def repeat_factor(f: Features) -> float:
     already dropped them. So f.vote is None, "up" or "later".
     f.times_shown counts earlier days only (today's rebuilds don't count).
     """
-    # TODO(human)
-    raise NotImplementedError
+    if f.times_shown > 3: 
+        return .2 if f.vote == 'later' else .05
+    mult = .8 if f.vote == 'later' else .4
+    return mult ** f.times_shown
+
 
 
 _warned: set[str] = set()  # repeat_factor() problems, reported once per run and kind
