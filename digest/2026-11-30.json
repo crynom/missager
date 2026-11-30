@@ -1,0 +1,793 @@
+{
+ "schema": 3,
+ "generated_at": "2026-11-30T22:49:38+00:00",
+ "day": "2026-11-30",
+ "tags": [
+  "frontier",
+  "implementable",
+  "work"
+ ],
+ "papers": [
+  {
+   "key": "arxiv:2611.24578",
+   "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+   "url": "https://huggingface.co/papers/2611.24578",
+   "pdf_url": "https://arxiv.org/pdf/2611.24578",
+   "code_url": "https://github.com/beita6969/BaseRSI",
+   "authors": [
+    "Mingda Zhang",
+    "Yuanhao Dong",
+    "Qiang Huang",
+    "Rui Qian"
+   ],
+   "n_authors": 11,
+   "published": "2026-11-18T00:00:00.000Z",
+   "age_days": 13.0,
+   "score": 0.648,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 85,
+    "comments": 5,
+    "github_stars": 23
+   },
+   "tags": [
+    "frontier"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "BaseRSI has the highest mean accuracy on all ten benchmarks and raises the ID and OOD averages of the base model by 11.7 and 6.1 points (Table 1)."
+    ],
+    "limitations": [
+     "Internalization runs forward passes and one linear solve per block, with no backward pass or API call, in 45.5 GPU hours, the least of all methods (Figure 5b); the procedure edit rewrites 0.23% of the weights and leaves the remaining weights bit-identical."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 1,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34852",
+   "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+   "url": "https://huggingface.co/papers/2611.34852",
+   "pdf_url": "https://arxiv.org/pdf/2611.34852",
+   "code_url": "https://github.com/ZJU-REAL/DRBenchPro",
+   "authors": [
+    "Han Huang",
+    "Yuchen Yan",
+    "Xingyu Wu",
+    "Yijun Li"
+   ],
+   "n_authors": 8,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 6.0,
+   "score": 0.642,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 29,
+    "comments": 3,
+    "github_stars": 26
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target.",
+     "We further propose topology-aware metrics that aggregate edge-level judgments bottom-up over the reference tree.",
+     "We propose topology-aware breadth and depth metrics, together with overall coverage, to distinguish coverage across research directions from progression along related knowledge chains, supported by human-consistency and stability analyses."
+    ],
+    "key_result": [
+     "Evaluating 16 deep research agents reveals different strengths in breadth and depth, with the best-performing agent reaching 57.04% overall coverage.",
+     "The strongest evaluated agent, Claude Opus 5, achieves 57.04% overall coverage, followed by Grok 4.5 at 50.98%, leaving substantial room for improvement even among frontier agents."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 2,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37375",
+   "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+   "url": "https://huggingface.co/papers/2611.37375",
+   "pdf_url": "https://arxiv.org/pdf/2611.37375",
+   "code_url": "https://github.com/LightDecision/lightdecision-1",
+   "authors": [
+    "1 Team",
+    "Junhao Shen",
+    "Mingqi Gao",
+    "Zishan Xu"
+   ],
+   "n_authors": 11,
+   "published": "2026-11-27T00:00:00.000Z",
+   "age_days": 4.0,
+   "score": 0.628,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 45,
+    "comments": 2,
+    "github_stars": 20
+   },
+   "tags": [
+    "frontier"
+   ],
+   "card": {
+    "contributions": [
+     "(i) We introduce LightDecision-1, an open-vocabulary multimodal decision model combining prefix-shared parallel branches with permutation-equivariant set attention.",
+     "(ii) We propose a two-stage SFT–RLCD recipe unifying hard and soft supervision, combining analytic gradients with unbiased binary outcome feedback under a strictly proper scoring rule.",
+     "(iii) Both 4B and 27B models achieve leading interactive and visual performance, combining order invariance, action-set scaling, and sub-second latency."
+    ],
+    "key_result": [
+     "Notably, the 27B model achieves 41.33% progress on GameWorld and 48.67% success on EmbodiedBench-Habitat, exceeding the strongest baselines by 5.3 and 1.3 points.",
+     "Meanwhile, LightDecision-1 4B achieves the strongest overall performance among models of comparable scale, and even surpasses larger 27B or proprietary decision models in interactive environments."
+    ],
+    "limitations": [
+     "For example, Figure 4 shows that WeMM-JEV-27B struggles to adapt its actions to feedback and the current scene.",
+     "As shown in Figure S1a, selection accuracy remains high and stable as long as SFT receives at least half of the hard-label pool, whereas shifting most or all hard examples to RLCD noticeably degrades performance.",
+     "As discussed in Section 3.2, annotations can be noisy, and a single recorded choice does not tell us how likely each option is."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 3,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37561",
+   "title": "DMTP: A Better First Token for Block Drafting via MTP",
+   "url": "https://huggingface.co/papers/2611.37561",
+   "pdf_url": "https://arxiv.org/pdf/2611.37561",
+   "code_url": "https://github.com/Sylvan820/sglang-dmtp",
+   "authors": [
+    "Yuhao Shen",
+    "Jianuo Huang",
+    "Yi Zhang",
+    "Yang Xu"
+   ],
+   "n_authors": 16,
+   "published": "2026-11-27T00:00:00.000Z",
+   "age_days": 4.0,
+   "score": 0.612,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 22,
+    "comments": 2,
+    "github_stars": 28
+   },
+   "tags": [
+    "frontier"
+   ],
+   "card": {
+    "contributions": [
+     "We identify DFlash’s first-token accuracy and OOD generalization as bottlenecks and show that reusing pretrained MTP can alleviate them.",
+     "We propose DMTP, which pairs native MTP first-token initiation with parallel DFlash continuation via a zero-initialized T_1 residual.",
+     "Leaving both backbones and the target KV interface intact, DMTP is orthogonal to existing MTP and DFlash optimizations and supports scratch training, checkpoint adaptation, and joint fine-tuning."
+    ],
+    "key_result": [
+     "It improves accepted length by up to 35.64% over DFlash2 on long-context workloads and boosts workload-serving throughput over DFlash by 17.10%--23.75%.",
+     "Across all five benchmarks, DMTP outperforms both DFlash2 and Native MTP, exceeding four-step Native MTP by 33.49%–49.44% (e.g., 5.9383 vs. 3.9737 on GSM8K and 5.9702 vs. 3.9968 on MATH500)."
+    ],
+    "limitations": [
+     "On Agent at very small batch limits (B≤ 4), prefill latency, short outputs, and scheduling overhead partly offset the longer accepted prefixes (Appendix B.7).",
+     "Since DMTP adds one MTP step before DFlash, four-step MTP provides an approximately cost-matched sequential baseline (Appendix A.2) and matches our production setup.",
+     "For a matched comparison, the DFlash2 baseline is also fine-tuned on the same data for the same small number of updates."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 4,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37957",
+   "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+   "url": "https://huggingface.co/papers/2611.37957",
+   "pdf_url": "https://arxiv.org/pdf/2611.37957",
+   "code_url": "https://github.com/google-deepmind/MultiVerse",
+   "authors": [
+    "Sohee Yang",
+    "Selcuk Gun",
+    "Nora Kassner",
+    "Rafael Mosquera-Gómez"
+   ],
+   "n_authors": 28,
+   "published": "2026-11-27T00:00:00.000Z",
+   "age_days": 4.0,
+   "score": 0.611,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 16,
+    "comments": 3,
+    "github_stars": 7
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "A benchmark must pose the real problem and measure it correctly.",
+     "Our eleven design dimensions organize these needs around realism and trustworthy evaluation, where the latter includes accounting for errors introduced by harnesses, user simulators, and verifiers."
+    ],
+    "key_result": [
+     "The strongest model-harness pair achieves a mean success rate of 70.0%, compared with 52.4% with an open-weight model."
+    ],
+    "limitations": [
+     "Agents frequently fail to obtain needed user information, and their instruction-following strengths differ across constraints."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 5,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34466",
+   "title": "EgoUseBench: Benchmarking Computer-Use Agents under Evolving First-Person Contexts",
+   "url": "https://huggingface.co/papers/2611.34466",
+   "pdf_url": "https://arxiv.org/pdf/2611.34466",
+   "code_url": "https://github.com/YurunChen/EgoUseBench",
+   "authors": [
+    "Yurun Chen",
+    "Biao Yi",
+    "Qihang Yu",
+    "Keting Yin"
+   ],
+   "n_authors": 5,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 6.0,
+   "score": 0.605,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 20,
+    "comments": 2,
+    "github_stars": 44
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce EgoUseBench, a benchmark for evaluating Ego Use across three interaction settings with different levels of first-person context.",
+     "We introduce EgoUseBench, a benchmark built from over 74 hours of real-world first-person recordings.",
+     "We introduce three mechanisms for information updates during task execution: Graft modifies user requirements, Refresh provides new first-person observations for revising prior decisions, and Clarify allows agents to seek additional information."
+    ],
+    "key_result": [
+     "We evaluate advanced models and find that average success rates in Online Ego Use are 26.3% lower than in Computer-Use.",
+     "Average success rates are 63.4% in Online Ego Use, 64.2% in Offline Ego Use, and 86.1% in Computer-Use, revealing a substantial performance gap between Ego Use and Computer-Use."
+    ],
+    "limitations": [
+     "Agents struggle to identify the user’s intended target from first-person observations and to update website state as requirements change.",
+     "Agents struggle to keep their website actions aligned with the user’s current intent and evolving physical context.",
+     "Agents fail to match the user’s description or visual reference to a suitable website item."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 6,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34703",
+   "title": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2611.34703v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.34703v1",
+   "code_url": "https://github.com/LiberCoders/Maco-RL",
+   "authors": [
+    "Jiacheng Zhang",
+    "Qixing Zhou",
+    "Haiyang Wang",
+    "Qipeng Gu"
+   ],
+   "n_authors": 9,
+   "published": "2026-11-25T16:59:27Z",
+   "age_days": 5.2,
+   "score": 0.603,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 39,
+    "comments": 2,
+    "github_stars": 12
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "Experiments on five benchmarks show Maco-RL raises Qwen3.5-27B's overall score from 43.6 to 54.2 and then to 60.1 with continual expansion, reaching the frontier held by Qwen3.8-27B, which is further pushed outward by +5.7.",
+     "Maco-RL achieves higher mean Pass@1 across Claw-Eval, Terminal-Bench 2.1, and SWE-bench Verified with fewer cumulative policy updates."
+    ],
+    "limitations": [
+     "Under alternating updates, policy token entropy peaks at step 16 and then drops sharply; Claw reward falls to zero at step 25, accompanied by tool-use failures (Figure 7).",
+     "This stability difference may arise from cross-task updates under asynchronous policy lag.",
+     "Consequently, even a one-version lag can correspond to substantial policy shift between the training and rollout models, potentially destabilizing the next Claw update."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 7,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.33457",
+   "title": "Playfulness as Feedback for Agentic Game Development",
+   "url": "https://huggingface.co/papers/2611.33457",
+   "pdf_url": "https://arxiv.org/pdf/2611.33457",
+   "code_url": "https://github.com/showlab/Play2Evolve",
+   "authors": [
+    "Weijia Mao",
+    "Kevin Qinghong Lin",
+    "Zhen Fang",
+    "Danze Chen"
+   ],
+   "n_authors": 6,
+   "published": "2026-11-24T00:00:00.000Z",
+   "age_days": 7.0,
+   "score": 0.6,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 24,
+    "comments": 4,
+    "github_stars": 14
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We develop a play-guided method that explores gameplay, repairs evidenced defects, and proposes new gameplay and aesthetic goals."
+    ],
+    "key_result": [
+     "Finally, Play2Evolve achieves state-of-the-art performance among the evaluated methods, scoring 60.05 on GameCraft-Bench compared with 50.81 after Game Initialization and 52.46 for Play2Code.",
+     "Human overall-quality ratings reach 3.67, compared with 2.38 and 2.43, respectively."
+    ],
+    "limitations": [
+     "The benchmark emphasizes required functionality and does not separately score aesthetics.",
+     "This expansion supplies additional appearance and motion resources for game development, although inventory counts alone do not establish quality gains."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 8,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.32172",
+   "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+   "url": "https://huggingface.co/papers/2611.32172",
+   "pdf_url": "https://arxiv.org/pdf/2611.32172",
+   "code_url": "https://github.com/MediaStorm-Tech/MediaStormBench",
+   "authors": [
+    "Ming Ma",
+    "Wenhao Hu",
+    "Qichao Wang",
+    "Yuhao Wang"
+   ],
+   "n_authors": 12,
+   "published": "2026-11-24T00:00:00.000Z",
+   "age_days": 7.0,
+   "score": 0.588,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 50,
+    "comments": 2,
+    "github_stars": 68
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We release its first subset, MediaStormBench-CameraLog (CameraLogBench), on a common foundational task in footage ingest and initial color grading: identifying the Log curve of a clip without metadata."
+    ],
+    "key_result": [
+     "Across 11 mainstream models, identification on real footage is far from solved: the best accuracy is only 0.20 with frames only and rises to 0.27 with the specification and the measurement guide, while always answering D-Log, the most frequent curve, already yields 0.16."
+    ],
+    "limitations": [
+     "On the other 8 encodings, 188 clips in total, no model exceeds 0.11 on any single encoding, and none exceeds 0.03 on Apple Log 2 and F-Log2 C; on the 30 Apple Log 2 clips, the 11 models produce only 1 correct answer in total.",
+     "The small classifier reaches only 0.14 on real footage: synthetic supervision teaches a network to tell whether footage has been graded, but not to tell curves apart across real noise and unknown exposure.",
+     "A written specification thus cannot replace a photometric anchor in the frame: understanding the specification does not yet translate into reliable pixel measurement."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 9,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34646",
+   "title": "REE: A Scientific Research Entrance Exam for AI Agents",
+   "url": "https://arxiv.org/abs/2611.34646v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.34646v1",
+   "code_url": "https://github.com/TokenWave-AI/REE",
+   "authors": [
+    "Zeqi Zhou",
+    "Minghao Liu",
+    "Jiarui Liu",
+    "Qingcheng Zeng"
+   ],
+   "n_authors": 20,
+   "published": "2026-11-25T16:25:19Z",
+   "age_days": 5.3,
+   "score": 0.587,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 27,
+    "comments": 3,
+    "github_stars": 1
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "A Benchmark of Open-Ended Research Problems across the Sciences.",
+     "REE extends the evaluation of iterative improvement to the sciences, with 100 open-ended research problems in five scientific areas and 23 domains, each reviewed by domain experts.",
+     "We release all problems with their data, graders, and starter and expert solutions."
+    ],
+    "key_result": [
+     "By this measure, two of the four frontier agents we evaluate, Claude Opus 5.5 and GPT-6.1 Sol, outperform the expert solutions on 86% and 81% of problems, across all five scientific areas."
+    ],
+    "limitations": [
+     "REE covers research problems whose solutions a program can score on held-out instances within a fixed time limit, so research that needs physical experiments, new data collection, or human judgment of a result lies outside its scope.",
+     "Each agent also runs under one budget and in one harness, with 12 hours of wall-clock time at its highest reasoning effort, and other budgets or harnesses may give other scores.",
+     "In decoding quantum error-correction experiments, the supplied circuit model approximates the noise as Pauli errors, while the measured shots from superconducting qubits can also contain leakage and correlated faults outside that model, which a decoder built on the model alone does not account for."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 10,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34849",
+   "title": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
+   "url": "https://huggingface.co/papers/2611.34849",
+   "pdf_url": "https://arxiv.org/pdf/2611.34849",
+   "code_url": "https://github.com/Real2SimHub/Real2SimLab",
+   "authors": [
+    "Yongchang Zhang",
+    "Jie Huang",
+    "Yunhe Ni",
+    "Ningyu Zhou"
+   ],
+   "n_authors": 13,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 6.0,
+   "score": 0.586,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 19,
+    "comments": 3,
+    "github_stars": 36
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "This paper focuses on the design of the platform, and we leave a systematic comparison of the connected methods to future work.",
+     "We therefore also release Awesome-Real2Sim, a research map of nearly 300 real-to-simulation papers (Figure 1, panel 3)."
+    ],
+    "key_result": [],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 11,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37854",
+   "title": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision",
+   "url": "https://huggingface.co/papers/2611.37854",
+   "pdf_url": "https://arxiv.org/pdf/2611.37854",
+   "code_url": "https://github.com/GalaxyGeneralRobotics/ALV",
+   "authors": [
+    "Cao Zhuo",
+    "Zhang Yingsheng",
+    "Qi Zekun",
+    "Chen Xuchuan"
+   ],
+   "n_authors": 10,
+   "published": "2026-11-27T00:00:00.000Z",
+   "age_days": 4.0,
+   "score": 0.583,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 16,
+    "comments": 2,
+    "github_stars": 11
+   },
+   "tags": [
+    "frontier"
+   ],
+   "card": {
+    "contributions": [
+     "We present ALV, a progressive framework that learns Action, Language, and Vision in this order.",
+     "We propose a bottom-up learning paradigm for humanoid whole-body intelligence, progressively building from action to language to vision according to data availability and the requirements of physical execution.",
+     "We develop an execution-grounded motion representation by curating tracker-verified motions and learning a four-stream residual-VQ tokenizer, providing a compact and reliable action space for whole-body generation."
+    ],
+    "key_result": [
+     "Across all four levels, including Hard, ALV completes 239/360 episodes (66.4%) and random initialization completes 165/360 (45.8%), a difference of 74 successes (Tab. 6)."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 12,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34363",
+   "title": "Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL",
+   "url": "https://huggingface.co/papers/2611.34363",
+   "pdf_url": "https://arxiv.org/pdf/2611.34363",
+   "code_url": "https://github.com/RishiiGamer2201/counterfactual-sql-rewards",
+   "authors": [
+    "Shreshth Rai",
+    "Rishii Kumar Singh",
+    "Aksh Aggarwal"
+   ],
+   "n_authors": 3,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 6.0,
+   "score": 0.581,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 6,
+    "comments": 6,
+    "github_stars": 0
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "(ii) Evidence that public rewards share the hole: an exploit in AgentTune’s SQL reward (fixed upstream), and the same gap in the SkyRL-SQL reward and eight published Spider systems.",
+     "Reward hacking, where an optimizer is paid through a proxy that diverges from the intended objective, is well documented .",
+     "Text-to-SQL RL trains on execution-match rewards , ReViSQL finds many positive execution rewards false , and DualSQL tightens the comparator ."
+    ],
+    "key_result": [
+     "On 1,302 synthetic audit questions, the strict form lowers the share of buggy queries paid in full from 29.5% to 16.8% and of reward hacks from 54.1% to 1.9%, rejecting 0 of 2,847 correct queries; copies from a family-blind generator do about as well.",
+     "In a controlled GRPO comparison on a 3.35B model with three seeds per arm, training on the mean form did not improve in-domain accuracy (8.4% vs 11.7%), because the two rewards disagreed on only 5-7% of rollouts; on Spider it gained 1.6 points."
+    ],
+    "limitations": [
+     "One database as large as the original plus two copies (150 customers) passes only 7.8% of mutants but pays every literal and hard-coded-ID hack: size catches accidents, not exploits.",
+     "We did not pre-register this test; single-DB policies partly fell below SFT’s 29.1%.",
+     "Survivors are mutants the random copy does not touch (40.0% of all_customers, 37.7% of missing_refunds; Appendix D), and every paid hack is a hard-coded-ID query whose answer-changing copy kept the same IDs (54 of 235)."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 13,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34693",
+   "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+   "url": "https://huggingface.co/papers/2611.34693",
+   "pdf_url": "https://arxiv.org/pdf/2611.34693",
+   "code_url": "https://github.com/showlab/ShowNow",
+   "authors": [
+    "Yiren Song",
+    "Guian Fang",
+    "Mike Zheng Shou"
+   ],
+   "n_authors": 3,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 6.0,
+   "score": 0.572,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 25,
+    "comments": 3,
+    "github_stars": 12
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce ShowNow, a fine-grained speculative streaming framework that uses computation available during playback to prepare action-conditioned futures before input arrives.",
+     "We construct a matched multi-future dataset to train alternative continuations from a common state; shared-history tree execution and fused commitment make their preparation efficient.",
+     "We construct matched multi-future trajectories by restoring identical simulator states, supplying aligned supervision for alternative action consequences."
+    ],
+    "key_result": [
+     "In ViZDoom, the complete ShowNow deployment reduces median input-to-display latency from 620 to 208 ms relative to the native-block SolarWM-FT deployment.",
+     "Matched-policy experiments reduce restart empty ticks from 1.56% to 0.09% (94%) and improve on-time responses to action changes."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 14,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.35081",
+   "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+   "url": "https://huggingface.co/papers/2611.35081",
+   "pdf_url": "https://arxiv.org/pdf/2611.35081",
+   "code_url": "https://github.com/GarlicBa/EponaX",
+   "authors": [
+    "Mingxiao Li",
+    "Zhijian Shu",
+    "Wei Yin",
+    "Jiawei Xu"
+   ],
+   "n_authors": 15,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 6.0,
+   "score": 0.572,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 105,
+    "comments": 2,
+    "github_stars": 8
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We introduce EponaX, which scales world-action modeling by rethinking how driving evidence is represented and converted into action.",
+     "We present , a world-action model designed for onboard planning from visual history and route guidance.",
+     "We introduce , a world-action model trained on approximately 35K hours of driving data."
+    ],
+    "key_result": [
+     "Trained on approximately 35K hours of real-world driving data, EponaX achieves 91.9 PDMS on NAVSIM v1 before GRPO and 92.5 PDMS after GRPO.",
+     "On NAVSIM v2, it achieves 91.8 EPDMS on navtest after GRPO and a combined 48.3 EPDMS on navhard."
+    ],
+    "limitations": [
+     "We run inference on a single NVIDIA RTX 4090 GPU and evaluate the single trajectory produced from each four-frame observation history.",
+     "Rule-related issues account for approximately 80% of interventions, chiefly traffic-light responses and navigation deviations such as choosing a lane inconsistent with route guidance.",
+     "Across all twelve laps, wide turns and other safety-related causes account for 12 interventions over approximately 240 km, yielding a pooled rate of about 5 interventions per 100 km."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 15,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34169",
+   "title": "Multi-view fnirs identifies neurophysiological subtypes in post-stroke aphasia",
+   "url": "https://arxiv.org/abs/2611.34169v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.34169v1",
+   "code_url": null,
+   "authors": [
+    "Zijian Kang",
+    "Bingbing Lin",
+    "Jinglei Ni",
+    "Meifang Tian"
+   ],
+   "n_authors": 7,
+   "published": "2026-11-25T10:59:58Z",
+   "age_days": 5.5,
+   "score": 0.137,
+   "signals": {
+    "sources": [
+     "arxiv"
+    ]
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "In this paper, we aimed to identify and characterize candidate neurophysiological subgroups of post-stroke aphasia using a multi-view fNIRS approach."
+    ],
+    "key_result": [
+     "It was stable under subsampling (mean adjusted Rand index, 0.773), but agreement fell to 0.217 when the resting-state view was removed.",
+     "The three-cluster solution showed the largest eigengap (0.0310), compared with 0.0080, 0.0067, 0.0056 and 0.0024 for K = 2, 4, 5 and 6, respectively (Fig. 3B)."
+    ],
+    "limitations": [
+     "The comparatively limited contribution of the reconfiguration view may partly reflect overlap between task-background connectivity and resting-state connectivity structure, particularly given the restricted variability in task-related neural responses observed in a clinically impaired sample; whether reconfiguration features carry additional discriminative value in cohorts with greater response variability remains to be examined.",
+     "The cross-sectional design does not establish whether the identified profiles remain stable across the recovery trajectory or carry prognostic value for language outcomes; longitudinal studies with repeated neurophysiological assessments are needed to address this.",
+     "The absence of a significant association between cluster membership and conventional aphasia subtype should also be interpreted with caution, given the sparse distribution of several subtypes in a single-centre cohort of this size; the moderate observed effect size (Cramér’s V = 0.287) does not exclude a clinically meaningful relationship that a larger or more heterogeneous sample might detect."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 467,
+   "explore": true,
+   "explore_p": 0.003604,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37159",
+   "title": "Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory",
+   "url": "https://arxiv.org/abs/2611.37159v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.37159v1",
+   "code_url": null,
+   "authors": [
+    "Muhammed Ustaomeroglu",
+    "Guannan Qu"
+   ],
+   "n_authors": 2,
+   "published": "2026-11-27T09:54:02Z",
+   "age_days": 3.5,
+   "score": 0.152,
+   "signals": {
+    "sources": [
+     "arxiv"
+    ]
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce a proactive RET pipeline that learns representations before a model update and uses them to monitor and interpret behavior, steer generation, and guide training.",
+     "We provide text excerpts, token annotations, and RET score trajectories for all 14 false-positive responses in Appendix E."
+    ],
+    "key_result": [
+     "Results show that steering with the prepared representation reduces detected hacking from 37.5% to 0%, retaining all previously test-passing, non-hacking answers, although more responses end without an answer."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 305,
+   "explore": true,
+   "explore_p": 0.003604,
+   "times_shown": 0
+  }
+ ]
+}
