@@ -1,0 +1,803 @@
+{
+ "schema": 3,
+ "generated_at": "2026-12-01T23:00:42+00:00",
+ "day": "2026-12-02",
+ "tags": [
+  "frontier",
+  "implementable",
+  "work"
+ ],
+ "papers": [
+  {
+   "key": "arxiv:2611.37452",
+   "title": "When Does Temporal Grounding Help Video Reasoning?",
+   "url": "https://arxiv.org/abs/2611.37452v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.37452v1",
+   "code_url": "https://github.com/shuyansy/TGR-Reliance",
+   "authors": [
+    "Yan Shu",
+    "Thomas De Min",
+    "Moreno D'Incà",
+    "Massimiliano Mancini"
+   ],
+   "n_authors": 5,
+   "published": "2026-11-27T13:39:32Z",
+   "age_days": 4.4,
+   "score": 0.653,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 68,
+    "comments": 2,
+    "github_stars": 43
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "To this extent, rewarding only the predicted grounding obtains the best accuracy and ReGAP."
+    ],
+    "limitations": [
+     "EviCe contains 20k certified samples, a size limited by our compute, since RelyGen runs several large LLMs and multimodal LLMs on every candidate.",
+     "How accuracy and ReGAP change with a larger EviCe remains untested.",
+     "Larger models and other agent designs remain untested."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 1,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.38444",
+   "title": "Mining and Simulating Engineer Workflows for Agentic CAD Modeling",
+   "url": "https://huggingface.co/papers/2611.38444",
+   "pdf_url": "https://arxiv.org/pdf/2611.38444",
+   "code_url": "https://github.com/workflowcad/Workflow-CAD",
+   "authors": [
+    "Sunqi Fan",
+    "Runqi Yin",
+    "Lingshan Chen",
+    "Zhiguang Liu"
+   ],
+   "n_authors": 7,
+   "published": "2026-11-28T00:00:00.000Z",
+   "age_days": 4.0,
+   "score": 0.648,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 16,
+    "comments": 9,
+    "github_stars": 21
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We also introduce Workflow-CAD-Bench, a holistic Agentic CAD Modeling benchmark spanning text-to-part generation, CAD reconstruction from three-view drawings, and generation of complex, physically plausible and kinematically valid assemblies.",
+     "We therefore introduce the workflow to resolve this trade-off.",
+     "We identify recurring engineering intent and construction patterns, including reusable profiles and parameterized features for parts, and recurring structural and kinematic patterns for assemblies."
+    ],
+    "key_result": [
+     "These capabilities translate into large gains in our benchmark (Tab. 3): Workflow-CAD exceeds CADDesigner by 22 percentage points in pass@1 on the assembly track, 40.5 points in structure score, and 32.0 points in motion score.",
+     "Especially on motion-aware assembly, Workflow-CAD improves pass@1 over CADDesigner by 22 percentage points."
+    ],
+    "limitations": [
+     "The assembly track is more fragile: all 44 executable plans stop at their first failed operation, in 42 cases because a referenced face cannot be resolved, so no plan reaches the final save step.",
+     "The remaining approximately 150 cases are produced by imitating these expert examples: Claude Opus 5.5 calls the native SolidWorks API under continuous expert guidance and correction."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 2,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.36464",
+   "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
+   "url": "https://huggingface.co/papers/2611.36464",
+   "pdf_url": "https://arxiv.org/pdf/2611.36464",
+   "code_url": "https://github.com/NJU-LINK/EmbodiedExploreGym",
+   "authors": [
+    "Yiyan Ji",
+    "Ziteng Feng",
+    "Jiayi Tian",
+    "Qianqian Xie"
+   ],
+   "n_authors": 19,
+   "published": "2026-11-26T00:00:00.000Z",
+   "age_days": 6.0,
+   "score": 0.646,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 82,
+    "comments": 4,
+    "github_stars": 15
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce EmbodiedExploreGym, an interactive 3D environment with unified interfaces for visual observation, navigation, and NPC interaction, enabling systematic evaluation of embodied task planning and execution by MLLMs using the shared tool interface.",
+     "We construct EmbodiedExploreBench, comprising 307 validated long-horizon embodied tasks that cover continuous execution between indoor and outdoor spaces and the integration of multiple embodied capabilities.",
+     "We conduct a systematic evaluation of 12 representative MLLMs, analyzing their performance on these tasks through task success rates, subtask completion rates, and execution trajectories."
+    ],
+    "key_result": [
+     "Experimental results show that the strongest model achieves an overall task success rate of 67.43%, with performance differences between task categories.",
+     "As shown in Figure 4c, Gemini-4-Argon and Claude-Opus-5.5 achieve the highest recovery rate of 48.57%, compared with 22.86% for Kimi-K3."
+    ],
+    "limitations": [
+     "Despite the stable movement and interaction tools provided by EmbodiedExploreGym, the model still struggle to consistently translate task requirements into effective actions and progress toward the final goal.",
+     "These discrepancies expose difficulties in maintaining spatial state from movement and interaction feedback: the information is acquired correctly, but the agent fails to establish the location and recipient conditions required for its delivery."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 3,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.38006",
+   "title": "MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?",
+   "url": "https://huggingface.co/papers/2611.38006",
+   "pdf_url": "https://arxiv.org/pdf/2611.38006",
+   "code_url": "https://github.com/OceanMind-Lab/MarrBench",
+   "authors": [
+    "Jiaqi Tang",
+    "Xiaogang Xu",
+    "Youyang Zhai",
+    "Yaoyu Yang"
+   ],
+   "n_authors": 16,
+   "published": "2026-11-22T00:00:00.000Z",
+   "age_days": 10.0,
+   "score": 0.633,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 60,
+    "comments": 5,
+    "github_stars": 13
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We introduce MarrBench, which poses classic vision tasks to generalist agents under one rule: the image reaches only the model's vision encoder, and the result map must be drawn by a program the agent writes, re-executed without images and scored against hidden ground truth.",
+     "We introduce MarrBench, 54 classic vision tasks in eight families in which input images reach only the agent’s vision encoder and the result is drawn by a program re-executed without images, removing the direct pixel route by construction.",
+     "We design a closed-book evaluation environment and a 242-checkpoint scoring protocol with fixed task-specific weights prioritizing pixel geometry."
+    ],
+    "key_result": [
+     "Across ten high-effort multimodal models, Gemini 4 Argon leads with 65.2/100, followed by Claude Opus 5.5 and GPT-6.1 Sol at 60.2.",
+     "Every model earns 14.0--36.4 points more coarse- than pixel-level credit within the same tasks, so recognition remains substantially easier than pixel delineation."
+    ],
+    "limitations": [
+     "Most tasks hold one or two inputs and each model–task pair runs once, so intervals reflect task selection rather than run-to-run variance; prompts are English only, real-image tasks may overlap pretraining data, and fixed thresholds encode one annotator-defined standard.",
+     "The top three still reach only 60.4–67.4% credit on pixel checkpoints, against 72.1–84.7% on coarse ones.",
+     "Within-task pairing rules out task mix, and the direct operator’s -2.1 shows that a positive gap is not automatic; the pattern is consistent with loss from recognized structure to rendering, but cannot locate it among perception, memory, and program synthesis."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 4,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37932",
+   "title": "Mundo: Towards Customizable World Models",
+   "url": "https://huggingface.co/papers/2611.37932",
+   "pdf_url": "https://arxiv.org/pdf/2611.37932",
+   "code_url": "https://github.com/Luo-Yihang/Mundo",
+   "authors": [
+    "Yihang Luo",
+    "Zunnan Xu",
+    "Shangchen Zhou",
+    "Yushi Lan"
+   ],
+   "n_authors": 15,
+   "published": "2026-11-27T00:00:00.000Z",
+   "age_days": 5.0,
+   "score": 0.632,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 43,
+    "comments": 2,
+    "github_stars": 368
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We present Mundo, a customizable world model that represents objects and their physical properties in an editable, executable scene program."
+    ],
+    "key_result": [
+     "As shown in Tab. 3, Mundo follows the simulation most faithfully, with the highest trajectory IoU of 0.83 and the lowest trajectory error of 12.7 pixels, and achieves the best physical realism and semantic consistency, while matching the photorealism score of MiniMax H3 at 0.91.",
+     "In camera-controlled video generation, it achieves the highest PSNR among the compared methods on both ScanNet++ and Tanks and Temples."
+    ],
+    "limitations": [
+     "The detector does not enforce consistency across views or over the whole scene.",
+     "Since the context views cannot show newly inserted objects (e.g., a robot), we provide reference images of these objects in the same way as the context views."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 5,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.40972",
+   "title": "DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video",
+   "url": "https://huggingface.co/papers/2611.40972",
+   "pdf_url": "https://arxiv.org/pdf/2611.40972",
+   "code_url": "https://github.com/AMAP-ML/DriveStreamBench",
+   "authors": [
+    "Yi Wang",
+    "Xin Zhao",
+    "Tian Meng",
+    "Rui Dai"
+   ],
+   "n_authors": 13,
+   "published": "2026-11-30T00:00:00.000Z",
+   "age_days": 2.0,
+   "score": 0.626,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 55,
+    "comments": 2,
+    "github_stars": 59
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "A driver-centric benchmark suite centered on watch-and-notify.",
+     "We introduce DriveStreamBench, a front-camera benchmark suite for driver-centered video understanding.",
+     "DriveStreamBench spans four cognitive levels: L1 (foundational recognition), L2 (ego-centric relation understanding), L3 (temporal event comprehension), and L4 (streaming alert decisions)."
+    ],
+    "key_result": [
+     "Even under this relaxed transfer interface, the strongest third-party streaming/proactive transfer baseline reaches only 17.9% Core Macro, far below DriveStream-SFT at 72.3%.",
+     "The strongest timing-only reference in Appendix H.5 reaches only 9.9% Core Macro, far below DriveStream-SFT at 72.3%, suggesting that the leaderboard is not explained by simple non-visual alert-position priors."
+    ],
+    "limitations": [
+     "We do not include proprietary API VLMs in wall-clock latency comparisons because measured API latency depends on network conditions, provider-side scheduling, and serving load in addition to model computation.",
+     "High L1/L2 scores show that single-frame recognition and relation probes do not automatically translate into temporal event understanding or calibrated alert decisions, but they do not rule out stream-level tracking, relevance-maintenance, or attention-allocation errors.",
+     "This result should be interpreted as benchmark-aligned policy learning under the current extracted-clip L4-Core protocol, rather than as evidence of log-level, route-level, or geography-level generalization."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 6,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.38800",
+   "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+   "url": "https://huggingface.co/papers/2611.38800",
+   "pdf_url": "https://arxiv.org/pdf/2611.38800",
+   "code_url": "https://github.com/InfRec-Cardinal/AAAWorld",
+   "authors": [
+    "Pengfei Zhou",
+    "Yixing Ma",
+    "Weidong Tang",
+    "Hexin Wang"
+   ],
+   "n_authors": 51,
+   "published": "2026-11-28T00:00:00.000Z",
+   "age_days": 4.0,
+   "score": 0.614,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 102,
+    "comments": 2,
+    "github_stars": 32
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce AAAWorld, a human-grounded benchmark of 1,001 games across 15 primary and 42 secondary genres.",
+     "We propose an Efficient Elimination Evaluation (EEE) mechanism to facilitate game generation evaluation across Easy, Medium, and Hard tasks, plus a 15-task challenge comparing five harnesses and four-round feedback strategies.",
+     "We introduce AAAWorld with a 1,001-game pool (a 135-task open set plus a dynamically rotated closed set), pairing our play-before-judge protocol and RA metric with multi-dimensional ratings."
+    ],
+    "key_result": [
+     "GPT-6 Astra achieves the highest RA in all three OpenCode tiers and outperforms Opus 5.5 on Easy and Medium despite lower Auto checklist scores.",
+     "Our trained Game Reviewer Agent (GRA) produces scores closer to human judgments than those of the frozen baselines, with DEV/TEST mean absolute errors of 6.92/7.45 when scoring shared human replays (GRA-35B) and 7.58/7.85 when playing and scoring its own trajectories (GRA-GRPO-9B)."
+    ],
+    "limitations": [
+     "We evaluate scoped Three.js scenes, with revision on 15 challenge tasks and GRA assessed across 25 task families per split, leaving full-length game production and broader engine transfer to future work."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 7,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.38132",
+   "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
+   "url": "https://huggingface.co/papers/2611.38132",
+   "pdf_url": "https://arxiv.org/pdf/2611.38132",
+   "code_url": "https://github.com/inclusionAI/Skill-Venus",
+   "authors": [
+    "Venus Team",
+    "Sunhao Dai",
+    "Changle Qu",
+    "Minghao Tang"
+   ],
+   "n_authors": 13,
+   "published": "2026-11-27T00:00:00.000Z",
+   "age_days": 5.0,
+   "score": 0.614,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 75,
+    "comments": 3,
+    "github_stars": 12
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We further construct complementary benchmarks for offline skill search and end-to-end task execution.",
+     "We first develop a skill-grounded data synthesis pipeline that constructs nearly 100,000 executable tasks from existing skills, each with inputs, an execution environment, and a task-specific verifier.",
+     "We introduce agent-oriented skill search, extending skill discovery beyond the initial user tasks."
+    ],
+    "key_result": [
+     "Notably, across three agent models, Skill-Venus improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%, demonstrating the value of skill search aligned with agents' evolving capability needs.",
+     "Experiments show that Skill-Venus improves Recall@5 by up to 13.27 percentage points over corresponding base skill search models."
+    ],
+    "limitations": [
+     "Our supervision for complete user requests uses the released SkillRet training split, which contains 63,259 queries but only 10,123 skills."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 8,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34821",
+   "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+   "url": "https://huggingface.co/papers/2611.34821",
+   "pdf_url": "https://arxiv.org/pdf/2611.34821",
+   "code_url": "https://github.com/datamllab/LoopTitan",
+   "authors": [
+    "Zichen Tian",
+    "Yudong Lu",
+    "Xuansheng Wu",
+    "Na Zou"
+   ],
+   "n_authors": 7,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 7.0,
+   "score": 0.602,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 92,
+    "comments": 1,
+    "github_stars": 175
+   },
+   "tags": [
+    "frontier"
+   ],
+   "card": {
+    "contributions": [
+     "We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control)."
+    ],
+    "key_result": [
+     "Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon.",
+     "MoE-12 + 2× experts gains 9.3 mBPB over MoE-12 under Muon and 14.3 under AdamW (Fig. 4)."
+    ],
+    "limitations": [
+     "We train from scratch on one dataset and compare models by test loss.",
+     "The deeper control trains with Muon only.",
+     "In compute scaling, we test one extra visit and one doubling of the experts."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 9,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.39988",
+   "title": "FrontierVideo: Benchmarking Coding Agents for Professional Video Production",
+   "url": "https://huggingface.co/papers/2611.39988",
+   "pdf_url": "https://arxiv.org/pdf/2611.39988",
+   "code_url": "https://github.com/FrontierVideo/FrontierVideo",
+   "authors": [
+    "FrontierVideo Bench Team"
+   ],
+   "n_authors": 1,
+   "published": "2026-11-29T00:00:00.000Z",
+   "age_days": 3.0,
+   "score": 0.586,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 18,
+    "comments": 1,
+    "github_stars": 253
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce FrontierVideo, an object-grounded code-to-video benchmark that verifies the production requirements of a task specification.",
+     "We introduce 100 tasks across five video production capabilities."
+    ],
+    "key_result": [
+     "The strongest system reaches 60.9/100 overall, and none exceeds 26.4 on Motion Fusion.",
+     "Motion Fusion has the lowest category mean for every system, and none exceeds 26.4."
+    ],
+    "limitations": [
+     "Executable source enables intervention tests of editability, but does not establish that revisions will be easy or correct.",
+     "The design does not isolate the effects of budget or feedback.",
+     "A failed output alone cannot tell us whether the agent misunderstood the task or implemented it incorrectly."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 10,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37432",
+   "title": "Native Scalable Memory Models with Transformers",
+   "url": "https://huggingface.co/papers/2611.37432",
+   "pdf_url": "https://arxiv.org/pdf/2611.37432",
+   "code_url": "https://github.com/hustvl/MeT",
+   "authors": [
+    "Ziyang Xu",
+    "Lucia Cascone",
+    "Aniello Castiglione",
+    "Michele Nappi"
+   ],
+   "n_authors": 6,
+   "published": "2026-11-27T00:00:00.000Z",
+   "age_days": 5.0,
+   "score": 0.585,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 40,
+    "comments": 2,
+    "github_stars": 47
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce Memory Transformer (MeT), a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers.",
+     "We introduce Memory Transformer (MeT), a family of ViTs whose native hierarchical memory has a recurrent-state width independent of spatial backbone width and depth.",
+     "We introduce MeT, a novel method for native hierarchical memory modeling in vision Transformers, with independently scalable recurrent-state capacity."
+    ],
+    "key_result": [
+     "On THUMOS14 and SSv2, MeT-Large outperforms state-of-the-art methods in accuracy, improving mAP and Top-1 accuracy over same-size ViTs by 6.69 and 26.91, respectively, with comparable parameter counts, GFLOPs, and GPU peak.",
+     "MeT-Large reaches 58.48 Top-1 and 84.77 Top-5 accuracy, improving over TRecViT-Large by 4.17 and 6.85, respectively, with lower costs across all five resource and inference metrics."
+    ],
+    "limitations": [
+     "Tab. 3 and Fig. 5 separate memory placement from capacity: denser layouts do not consistently improve accuracy, whereas wider recurrent states at fixed layouts do.",
+     "Larger models also improve accuracy at overlapping memory widths in Fig. 5, separating this benefit from simply widening the recurrent states."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 11,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.41909",
+   "title": "Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation",
+   "url": "https://huggingface.co/papers/2611.41909",
+   "pdf_url": "https://arxiv.org/pdf/2611.41909",
+   "code_url": "https://github.com/KlingAIResearch/Semantic-Forcing",
+   "authors": [
+    "Xu He",
+    "Runqi Wang",
+    "Hejia Chen",
+    "Jiaming Zhang"
+   ],
+   "n_authors": 13,
+   "published": "2026-11-30T00:00:00.000Z",
+   "age_days": 2.0,
+   "score": 0.584,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 53,
+    "comments": 2,
+    "github_stars": 8
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We propose Semantic Forcing, a streaming interactive video generation framework coupling an autoregressive LM planner with a causal DiT renderer to achieve coherent narrative evolution alongside high-fidelity synthesis.",
+     "We design context-aware CoT for explicit cross-event transition reasoning and long-horizon semantic planning, paired with semantic-guided memory retrieval to preserve long-range visual consistency.",
+     "We construct EventVid, a large-scale event-centric dataset with fine-grained event-level annotations for multi-event interactive video generation."
+    ],
+    "key_result": [
+     "Notably, Semantic Forcing achieves substantial gains in VLM Alignment (80.00/80.83 vs. 66.33), demonstrating stronger adherence to evolving instructions and coherent narrative progression across segments.",
+     "As shown in Fig. 1(c), Semantic Forcing consistently achieves the highest Mean Opinion Scores (MOS) across all dimensions, with pronounced gains in instruction following and semantic coherence, confirming superior perceptual and narrative quality."
+    ],
+    "limitations": [
+     "Our current planner is bounded by its finite context window, as visual semantic tokens accumulate throughout generation.",
+     "As shown in Fig. 1(a) and Fig. 4, baselines struggle with semantic evolution, often exhibiting abrupt, context-agnostic transitions at prompt switches, repetitive or discontinuous actions within events, and even instruction-following failures.",
+     "Replacing our retrieval with random (random memory) or text-based selection (text-based retrieval) partially restores performance but still lags behind our full model."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 12,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.41879",
+   "title": "Vision in the Era of Agents: Toward Recursive Self-Improvement",
+   "url": "https://huggingface.co/papers/2611.41879",
+   "pdf_url": "https://arxiv.org/pdf/2611.41879",
+   "code_url": "https://github.com/heshuting555/Awesome-Visual-Agent",
+   "authors": [
+    "Dong Chen",
+    "Shuai Ge",
+    "Yu Fu",
+    "Xiangyu Ren"
+   ],
+   "n_authors": 10,
+   "published": "2026-11-30T00:00:00.000Z",
+   "age_days": 2.0,
+   "score": 0.579,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 25,
+    "comments": 1,
+    "github_stars": 70
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 13,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.38268",
+   "title": "PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning",
+   "url": "https://huggingface.co/papers/2611.38268",
+   "pdf_url": "https://arxiv.org/pdf/2611.38268",
+   "code_url": "https://github.com/ifm-ai/PAN2",
+   "authors": [
+    "PAN Team",
+    "Jiuhai Chen",
+    "Mingkai Deng",
+    "Zeyu Feng"
+   ],
+   "n_authors": 31,
+   "published": "2026-11-27T00:00:00.000Z",
+   "age_days": 5.0,
+   "score": 0.576,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 36,
+    "comments": 1,
+    "github_stars": 120
+   },
+   "tags": [
+    "frontier"
+   ],
+   "card": {
+    "contributions": [
+     "We build PAN 2, an open-source world model for these requirements, by combining a pretrained large language model (LLM), which predicts the next conceptual state as a structured, time-grounded description, with a latent diffusion model (LDM) we pretrain from scratch on large-scale visual data to predict the corresponding perceptual state, within a generative latent prediction (GLP) architecture."
+    ],
+    "key_result": [
+     "PAN 2 scores 84.5% on 6D-PI, exceeding or competitive with leading open-weight and proprietary baselines, and achieves the highest full-plan completion (34.0%, with 75.1% step completion).",
+     "Both LLM-based conceptual and LDM-based perceptual reasoning prove essential: without either, full-plan completion drops to 0% and step completion collapses."
+    ],
+    "limitations": [
+     "Ego-centric viewpoints seems particularly negledted: using keyword searches, we do not find any coverage for in-place 360^\\circ or 180^\\circ turns.",
+     "Every plan is designed to be feasible from its starting state; plans that should fail, and how a model resolves them, are left to future work (see Discussion).",
+     "Coverage concentrates on physical properties and rarely tests causal coherence or viewpoint invariance directly; we reused the types of test case they cover and wrote new ones where they do not (Extended Data Table 2)."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 14,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.30494",
+   "title": "Revisiting LLMs as Context Engineers",
+   "url": "https://huggingface.co/papers/2611.30494",
+   "pdf_url": "https://arxiv.org/pdf/2611.30494",
+   "code_url": "https://github.com/costa-nus/LCEBench",
+   "authors": [
+    "Junrui Zhang",
+    "Zeyu Xu",
+    "Runchuan Zhu",
+    "Jie Peng"
+   ],
+   "n_authors": 10,
+   "published": "2026-11-23T00:00:00.000Z",
+   "age_days": 9.0,
+   "score": 0.568,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 10,
+    "comments": 9,
+    "github_stars": 3
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "Across all datasets and models, the performance gains of LCEs are negatively correlated (r=-0.5, ple 0.05) with the diversity of the failure modes of reasoning trajectories.",
+     "LLMs can engineer contexts via task-specific training, but no single method can achieve the best performance in all datasets at test time."
+    ],
+    "limitations": [
+     "No method consistently outperforms even a simple CoT or ICL baseline, and larger or newer models do not reliably improve LCE effectiveness.",
+     "Extracted experiences show no consistent reduction in diversity over training iterations, suggesting that current LCEs struggle to distill shared principles."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 15,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34436",
+   "title": "Grounding User Preferences in Shared Multimodal Concepts for Recommendation",
+   "url": "https://arxiv.org/abs/2611.34436v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.34436v1",
+   "code_url": null,
+   "authors": [
+    "Ao Xu",
+    "Jinhui Huang",
+    "Wenqiang Tang",
+    "Tiehua Mei"
+   ],
+   "n_authors": 8,
+   "published": "2026-11-25T14:20:51Z",
+   "age_days": 6.4,
+   "score": 0.132,
+   "signals": {
+    "sources": [
+     "arxiv"
+    ]
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "To establish shared semantic identities, we formulate grounded multimodal preference learning and induce a domain-adaptive vocabulary in which recurring multimodal factors become canonical, addressable coordinates across items.",
+     "To turn shared item semantics into user preference, we introduce temporal history grounding and a dual-path recommender that combines short- and long-term user–concept relations with direct collaborative evidence.",
+     "To determine when and why these representations improve recommendation, we conduct controlled grounding, activity, component, canonicalization, case, robustness, and transfer studies across three benchmarks."
+    ],
+    "key_result": [
+     "Against the stronger result of MONET and SMORE on each dataset, MKGE improves NDCG@10/Recall@10 by 7.40%/5.99% on ML-1M, 2.84%/3.09% on Video Games, and 5.04%/8.59% on Beauty.",
+     "On full-ranking ML-1M, it improves over the strongest baseline by 0.53% in NDCG and 2.82% in Recall."
+    ],
+    "limitations": [
+     "Item extraction takes 4.9 seconds per item and preference grounding 2.2 seconds per user; with 20 parallel workers, initial ML-1M construction takes approximately 25 minutes.",
+     "Open-ended extraction can capture domain-specific and compositional semantics, but its unconstrained surface forms do not yet provide the stable identities required for catalog-wide sharing.",
+     "Concepts observed in at least three of the four recent buckets are strong retention or admission candidates; concepts appearing in only one or two buckets are treated as transient, and previous concepts absent from recent evidence may be dropped."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 518,
+   "explore": true,
+   "explore_p": 0.003091,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.34051",
+   "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+   "url": "https://huggingface.co/papers/2611.34051",
+   "pdf_url": "https://arxiv.org/pdf/2611.34051",
+   "code_url": null,
+   "authors": [
+    "Xichong Zhang",
+    "Xixuan Hao",
+    "Zhichen Liu",
+    "Le Zhou"
+   ],
+   "n_authors": 14,
+   "published": "2026-11-25T00:00:00.000Z",
+   "age_days": 7.0,
+   "score": 0.536,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 146,
+    "comments": 4,
+    "github_stars": null
+   },
+   "tags": [
+    "frontier",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We characterize recurrent state instability in GDN-2 theoretically and empirically, showing that amplification can persist even without further writes.",
+     "To the best of our knowledge, this is the first work to empirically identify training instability in GDN-2 and trace its origin to asymmetric erasure.",
+     "We propose KDA+, which employs symmetric erasure to guarantee non-expansive state propagation while retaining channel-wise gating."
+    ],
+    "key_result": [
+     "Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
+     "Under the Recurrent setting, our method achieves an average downstream accuracy of 50.39%, matching the original GDN-2 while outperforming D-Clip, \\beta-Guard, and KDA."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 32,
+   "explore": true,
+   "explore_p": 0.003091,
+   "times_shown": 0
+  }
+ ]
+}
