@@ -1,0 +1,793 @@
+{
+ "schema": 3,
+ "generated_at": "2026-12-10T20:49:45+00:00",
+ "day": "2026-12-10",
+ "tags": [
+  "frontier",
+  "implementable",
+  "work"
+ ],
+ "papers": [
+  {
+   "key": "arxiv:2612.15097",
+   "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
+   "url": "https://huggingface.co/papers/2612.15097",
+   "pdf_url": "https://arxiv.org/pdf/2612.15097",
+   "code_url": "https://github.com/Tencent/WeMM-Embedding",
+   "authors": [
+    "Junjie Zhou",
+    "Ke Mei",
+    "Lei Li",
+    "Tianyi Wang"
+   ],
+   "n_authors": 12,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 1.9,
+   "score": 0.708,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 51,
+    "comments": 1,
+    "github_stars": 1909
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We release the model weights and code to facilitate future research.",
+     "In this work, we introduce WeMM-Embedding-Omni, which extends the WeMM-Embedding series to unified omnimodal representation while delivering stronger overall performance, broader task support, and a wider range of model sizes for varied resource budgets.",
+     "We release WeMM-Embedding-Omni in 0.9B, 3B, 5B, 9B, and 35B-A3B variants, initialized from the corresponding WeMM-Video backbones to accommodate a wide range of computational budgets and deployment scenarios, with key model configurations summarized in Table 2."
+    ],
+    "key_result": [
+     "Our 35B-A3B model reaches 65.4 on MMEB-v3, significantly surpassing all prior models, and even the 0.9B model exceeds most larger baselines.",
+     "The family outperforms existing baselines by nearly 10 points on the MAEB audio and MVEB audio--visual video benchmarks, with joint audio--visual encoding consistently improving over visual-only representations."
+    ],
+    "limitations": [
+     "Dedicated single-tower models score only bounded option lists within one context window and cannot index corpora, so retrieve-then-decide workflows such as tool routing or agentic RAG still require a separate embedding model upstream.",
+     "Across task types, audio–text dual encoders perform well on sound-event multilabel classification but degrade substantially on retrieval and zero-shot tasks, whereas prior omnimodal models remain weak on acoustic clustering."
+    ]
+   },
+   "card_source": "pdf",
+   "ranked_at": 1,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.14607",
+   "title": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
+   "url": "https://huggingface.co/papers/2612.14607",
+   "pdf_url": "https://arxiv.org/pdf/2612.14607",
+   "code_url": "https://github.com/xkqin/SpatialRT",
+   "authors": [
+    "Xukun Qin",
+    "Pingrui Zhang",
+    "Haotian Wang",
+    "Xianqiang Gao"
+   ],
+   "n_authors": 12,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 1.9,
+   "score": 0.699,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 12,
+    "comments": 5,
+    "github_stars": 27
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We present SpatialRT, a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors."
+    ],
+    "key_result": [
+     "Across multi-GPU clusters, SpatialRT delivers 342x-1,427x photorealistic simulation acceleration (378x on 48 GPUs; 397.7x on 1.1B OpenFlyV2 VLA rollouts), speeds up online RL and interactive imitation by 41.3x-140.9x, and enables co-resident 6B world-action model post-training on headless 80 GiB GPUs (5.6x render, 3.3x coupled speedup) with zero-shot transfer to live Unreal Engine 5.8.2.See the code and project page: https://github.com/xkqin/SpatialRT",
+     "Compatible with Unreal Engine 5, Isaac Lab, RoboLab, and MuJoCo in two lines of Python, SpatialRT unlocks 65,535 concurrent worlds (64x over workstation peaks) at 1.01M FPS (208x-2,466x over complex-scene simulators) across datacenter and desktop GPUs."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 2,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.13820",
+   "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+   "url": "https://huggingface.co/papers/2612.13820",
+   "pdf_url": "https://arxiv.org/pdf/2612.13820",
+   "code_url": "https://github.com/FacePhys/PsyPhys-Bench",
+   "authors": [
+    "Yifei Li",
+    "Juncheng Yan",
+    "Naichuan Zheng",
+    "Jack Tang"
+   ],
+   "n_authors": 11,
+   "published": "2026-12-08T00:00:00.000Z",
+   "age_days": 2.9,
+   "score": 0.69,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 115,
+    "comments": 4,
+    "github_stars": 29
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce PsyPhys-Bench, a systematic evaluation of both kinds of cues: 10,110 test items from 21 public datasets that cover six facial and physiological signals, with physiological labels from contact sensors, and three states that depend on these signals."
+    ],
+    "key_result": [
+     "On held-out datasets, it outperforms every evaluated VLM on heart rate (4.9 bpm mean error) and respiration, and it recognizes recent exercise from its own readings at 60.9% balanced accuracy, compared with at most 52.7% for the VLMs.",
+     "On datasets held out from training, PsyPhys-VLM outperforms every evaluated VLM on both rates, with mean errors of 4.9 bpm for HR and 1.1 breaths per minute (brpm) for RR."
+    ],
+    "limitations": [
+     "We introduce PsyPhys-Bench, a systematic evaluation of psychological and physiological perception in VLMs, and find across 31 VLMs that facial cues are read well above chance and gaze only partly, while physiological estimates do not follow the contact sensors regardless of scale, proprietary training or thinking."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 3,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.13082",
+   "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+   "url": "https://huggingface.co/papers/2612.13082",
+   "pdf_url": "https://arxiv.org/pdf/2612.13082",
+   "code_url": "https://github.com/qhjqhj00/OpticsLab",
+   "authors": [
+    "Hongjin Qian",
+    "Jingsong Gao",
+    "Lei Xiong",
+    "Yuyang Hu"
+   ],
+   "n_authors": 8,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 1.9,
+   "score": 0.648,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 44,
+    "comments": 3,
+    "github_stars": 39
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "We evaluate 18 LLMs on the 200-task evaluation set and organize the results around the first three of the four findings stated in Section 1: even the best-performing model solves only half of the tasks (Section 5.1), models know the procedure but cannot deliver the result (Section 5.2), and models behave very differently in the lab (Section 5.3).",
+     "Under Pass Rate, the order reverses: Opus 5.5 passes 55.0% against 43.5% and 41.5%."
+    ],
+    "limitations": [
+     "Worse, agents attempting to build two opposite-chirp grating arms commonly leave an uncancelled third-order dispersion (TOD) mismatch ([math]) between the arms, or miss the temporal overlap of the two arms, so that no green light emerges.",
+     "Measuring power curves immediately fails because the pump diode beam starts misaligned on two axes, starving spatial mode overlap by [math].",
+     "Blank continuous 2D coordinate space with physical mount bounding-box collisions and clear-aperture clipping; unknown laser residual chirp ([math]), center-wavelength offset, and beam pointing; hand-placement noise ([math]) requiring kinematic align calls; a delay overlap window set by the tens-of-picosecond stretched pulses, which must be found by scanning across multi-meter arms; qualitative-only IR viewing cards (view_beams); and K{=}3 post-submission thermal drift reruns."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 4,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.11322",
+   "title": "Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation",
+   "url": "https://huggingface.co/papers/2612.11322",
+   "pdf_url": "https://arxiv.org/pdf/2612.11322",
+   "code_url": "https://github.com/Jmh0527/Not-All-Teachers-Are-Reachable",
+   "authors": [
+    "Mohan Jing",
+    "Yue Yang",
+    "Kaili Zhang",
+    "Bo Tang"
+   ],
+   "n_authors": 6,
+   "published": "2026-12-07T00:00:00.000Z",
+   "age_days": 3.9,
+   "score": 0.638,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 22,
+    "comments": 5,
+    "github_stars": 15
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We find that the normalized geometric mixture [math] of the pre-RL distribution [math] and the same-pipeline RL distribution [math] remains close to \\mathcal{M} (Figure 1(c)).",
+     "We find that normalized geometric mixtures of the pre-RL and RL output distributions remain close to the student’s manifold and are approximately reachable.",
+     "We find that in multi-teacher OPD, domain-routed distillation yields higher empirical reachability of each domain’s RL teacher than unrouted distillation from mixtures of the same RL teachers’ output distributions."
+    ],
+    "key_result": [
+     "Distilled from its own RL model, Qwen3-1.7B reaches a final top-16 overlap ratio of 0.9816 and a KL divergence of 0.0016.",
+     "In multi-teacher OPD, domain-routed distillation yields a closer fit to each domain's RL teacher than unrouted distillation from mixtures of the teachers' output distributions, achieving a mean final overlap ratio of 0.9759 and a mean KL of 0.0036 across math and code."
+    ],
+    "limitations": [
+     "Given our computational budget, we evaluate only the Qwen3 model family, with student models ranging from 1.7B to 8B parameters.",
+     "Whether the observed patterns of teacher reachability generalize to other model families and larger models remains an open question."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 5,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.09310",
+   "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+   "url": "https://huggingface.co/papers/2612.09310",
+   "pdf_url": "https://arxiv.org/pdf/2612.09310",
+   "code_url": "https://github.com/AMAP-ML/ECOS",
+   "authors": [
+    "Chengxiang Huang",
+    "Haopeng Zhang",
+    "Rui Dai",
+    "Kaikui Liu"
+   ],
+   "n_authors": 6,
+   "published": "2026-12-06T00:00:00.000Z",
+   "age_days": 4.9,
+   "score": 0.621,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 86,
+    "comments": 2,
+    "github_stars": 78
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We identify exploration collapse in reward-extrapolated OPSD.",
+     "We introduce ECOS, which uses entropy flux to predict how training on each extrapolated target will change completion entropy and calibrates the target using an extrapolation-adjusted budget derived from the ordinary teacher target."
+    ],
+    "key_result": [
+     "Experiments across fifteen task–scale settings show that ECOS achieves the highest average accuracy at every model scale while improving stability across random seeds compared with ExOPSD.",
+     "Compared directly with ExOPSD, ECOS improves or matches accuracy in fourteen of the fifteen settings, with gains of up to 7.8 points."
+    ],
+    "limitations": [
+     "Our evaluation is limited to offline, single-completion SciKnowEval and ToolUse with Qwen3 models and does not cover multi-step interactive agents ; preserving exploration may be undesirable for tasks that require deterministic outputs.",
+     "As shown in Table 4, maximum token probability and teacher–student KL never fire, while token entropy detects six runs only one step before collapse."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 6,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.13005",
+   "title": "MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion",
+   "url": "https://huggingface.co/papers/2612.13005",
+   "pdf_url": "https://arxiv.org/pdf/2612.13005",
+   "code_url": "https://github.com/naver-ai/metro-mesh",
+   "authors": [
+    "Minkyung Kwon",
+    "Youngjin Shin",
+    "Jooho Son",
+    "Sangoh Kim"
+   ],
+   "n_authors": 6,
+   "published": "2026-12-08T00:00:00.000Z",
+   "age_days": 2.9,
+   "score": 0.601,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 47,
+    "comments": 2,
+    "github_stars": 34
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We present MetroMesh, which brings this prior to city mesh generation from sparse aerial views.",
+     "We present MetroMesh, which generates city meshes from sparse aerial views with the prior of a 3D generative model.",
+     "We propose Masked Voxel Completion with a geometry-anchored shortcut to complete unobserved regions."
+    ],
+    "key_result": [
+     "On three cities unseen during training, MetroMesh reduces the Chamfer distance by 26-66% over the best baseline per city in the extremely sparse setting, and its distilled variant runs 1.2-2.0x faster than 2DGS.",
+     "In the extremely sparse setting (Tab. 1), MetroMesh and MetroMesh-Fast achieve the lowest CD and HD95 on all three cities, including the out-of-distribution Guizhou-bench."
+    ],
+    "limitations": [
+     "With only a few aerial views, much of each chunk remains unobserved, especially in dense areas where tall buildings occlude the structures behind them.",
+     "GenRecon generates buildings whose shapes and layout do not match the input views, Skyfall-GS loses the building structure, and neither reproduces the textures of the input images.",
+     "The Gaussian-based methods yield blurry and distorted geometry, since only a few views constrain each surface."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 7,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.11416",
+   "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
+   "url": "https://huggingface.co/papers/2612.11416",
+   "pdf_url": "https://arxiv.org/pdf/2612.11416",
+   "code_url": "https://github.com/om-ai-lab/VLX-Decide",
+   "authors": [
+    "Tiancheng Zhao",
+    "Peng Liu",
+    "Yibo Ma",
+    "Chunxin Fang"
+   ],
+   "n_authors": 5,
+   "published": "2026-12-07T00:00:00.000Z",
+   "age_days": 3.9,
+   "score": 0.58,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 10,
+    "comments": 2,
+    "github_stars": 185
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce VLX-Decide, a System 1 decision model that maps an instruction and multimodal context to a probability distribution over supplied candidates in a single forward pass.",
+     "We also introduce the Multimodal Agent Decision Index (MADI), a held-out benchmark of 4,400 image and video decisions spanning six grounded capabilities.",
+     "We introduce VLX-Decide and a shared decision interface that maps multimodal observations to distributions over textual, spatial, temporal, and action candidates in one forward pass."
+    ],
+    "key_result": [
+     "VLX-Decide-27B leads all 29 baselines across all six capabilities, achieving a MADI score of 85.9.",
+     "VLX-Decide-2B scores 80.4, exceeding the strongest baseline, a 27B model, by 9.2 points."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 8,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.11698",
+   "title": "Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps",
+   "url": "https://huggingface.co/papers/2612.11698",
+   "pdf_url": "https://arxiv.org/pdf/2612.11698",
+   "code_url": "https://github.com/chih-hao-lin/revelio",
+   "authors": [
+    "Chih-Hao Lin",
+    "Jin Huang",
+    "Haoxiang Li",
+    "Shenlong Wang"
+   ],
+   "n_authors": 4,
+   "published": "2026-12-07T00:00:00.000Z",
+   "age_days": 3.9,
+   "score": 0.572,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 27,
+    "comments": 2,
+    "github_stars": 30
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leaves everything else intact.",
+     "In this work, we present Revelio, which answers both questions.",
+     "We find that local edits live in a few latent tokens, enabling editors that regenerate only what changes."
+    ],
+    "key_result": [
+     "It also cuts DiT compute by 2.8–3.9×, more than prior region-skipping methods, and preserves unedited content better (see Tab. S1).",
+     "On the other hand, our input token length is roughly proportional to the edit map size, and achieves 7.1× and 8.8× TFLOPs speed-ups for tiny edits (Fig. 6E and Fig. 7E)."
+    ],
+    "limitations": [
+     "For an edit that changes the whole image, such as a style transfer, the edit map covers nearly all tokens, so the sparse editor processes almost the full sequence and Revelio gains little efficiency over the base model.",
+     "The base model succeeds in the first few rounds, but the error accumulates in later edits, degrading image quality greatly after the 13th iteration.",
+     "While (1) increases the PSNR with input, its lower quality score shows that the step-0 map is inaccurate and does not cover all necessary tokens for the edit."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 9,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.13699",
+   "title": "TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images",
+   "url": "https://huggingface.co/papers/2612.13699",
+   "pdf_url": "https://arxiv.org/pdf/2612.13699",
+   "code_url": "https://github.com/lxysl/TWMI-Bench",
+   "authors": [
+    "Xiaoyu Liu",
+    "Yongdong Luo",
+    "Yuhao Chen",
+    "YiFan Zhang"
+   ],
+   "n_authors": 9,
+   "published": "2026-12-08T00:00:00.000Z",
+   "age_days": 2.9,
+   "score": 0.57,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 35,
+    "comments": 1,
+    "github_stars": 43
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce TWMI-Bench, a benchmark for Think-with-Multiple-Images (TWMI).",
+     "We develop a four-protocol evaluation framework over 61 visual tools, together with flexible trajectory metrics that recognize alternative valid solutions and are validated against human judgments and task success."
+    ],
+    "key_result": [
+     "Results reveal a substantial capability gap: the strongest model reaches only 62.86% accuracy, while specialized TWI models remain below 29%.",
+     "Tool access is not uniformly beneficial, improving GPT-5.4 Thinking by 11.16 percentage points but reducing Thyme by 4.92 points."
+    ],
+    "limitations": [
+     "Call quality alone, however, does not reveal whether models select operations suited to cross-image relations.",
+     "Together with GPT-5.4 Thinking’s stronger trajectory scores, this reversal shows that perceptual strength alone does not guarantee effective tool planning and execution."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 10,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.12434",
+   "title": "RiboLoop: A parameter-efficient and interpretable RNA foundation Model",
+   "url": "https://huggingface.co/papers/2612.12434",
+   "pdf_url": "https://arxiv.org/pdf/2612.12434",
+   "code_url": "https://github.com/mbzuai-pai/RiboLoop",
+   "authors": [
+    "Jiahao Zhang",
+    "Shiyu Jiang",
+    "Xinyue Xu",
+    "Jiayuan Ding"
+   ],
+   "n_authors": 13,
+   "published": "2026-12-08T00:00:00.000Z",
+   "age_days": 2.9,
+   "score": 0.561,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 21,
+    "comments": 2,
+    "github_stars": 17
+   },
+   "tags": [
+    "frontier"
+   ],
+   "card": {
+    "contributions": [
+     "Here, we introduce RiboLoop, a family of RNA foundation models that repeatedly apply shared Transformer layers, enabling greater computational depth without additional parameters while allowing representations traceable across successive loops.",
+     "We first show that RiboLoop learns representations that transfer across diverse RNA prediction tasks.",
+     "We release model checkpoints, source code, and an inference implementation to support further investigation."
+    ],
+    "key_result": [
+     "Across the 31 non-coding RNA assays in RNAGym, RiboLoop-Beta achieved the highest mean correlation with measured activity (0.273), and its smaller variant, 33M-Beta, achieved a correlation of 0.244 with only 33.7 million parameters, compared with 0.192 for Evo 2 (40B), a model with more than a thousand times as many parameters (Fig. 1f).",
+     "RiboLoop-Alpha recovered 86.6% of these groupings correctly (compared with 33.3% expected by random grouping), the highest among the RNA foundation models tested, followed by RiboLoop-Beta (86.1%) and ERNIE-RNA (85.9%)."
+    ],
+    "limitations": [
+     "(e,f) Four-level split, on the same 4,577 test RNAs, with leakage controlled up to the Rfam clan level (e) and with groups of the RNA 3D Motif Atlas also held out (f).",
+     "Because the original splits separate related RNAs to different degrees (bpRNA is filtered at 80% identity, whereas bpRNA-new withholds whole families), we redistributed the pooled RNAs with a split that controls leakage at four nested levels: sequence, family, clan, and RNA 3D motif (the four-level split), and evaluated the last two.",
+     "Of the training nucleotides, 80% came from randomly chosen MMseqs2 clusters of the corpus, one random sequence per cluster, and 20% from extra windows of rare RNA types, shared equally among the types that make up less than 1% of that cluster-balanced sample; rRNA, tRNA and broad type labels (misc_RNA, generic ncRNA, other, processed transcript, retained intron, precursor RNA, sense intronic and sense overlapping) received no extra windows."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 11,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.12528",
+   "title": "Exploring Visual Representations for World-Action Models",
+   "url": "https://huggingface.co/papers/2612.12528",
+   "pdf_url": "https://arxiv.org/pdf/2612.12528",
+   "code_url": "https://github.com/robbyant-research/VR4WAM",
+   "authors": [
+    "Jiacheng Dong",
+    "Lin-Zhuo Chen",
+    "Fangyi Xu",
+    "Jiayi Zhang"
+   ],
+   "n_authors": 7,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 1.9,
+   "score": 0.56,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 17,
+    "comments": 2,
+    "github_stars": 14
+   },
+   "tags": [
+    "frontier"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "Pretrained on about 24,000 hours of robot data, the recipe outperforms models pretrained on either space alone and achieves state-of-the-art results on RoboTwin, RoboCasa, and, among memory-free policies, RoboDojo.",
+     "As Figure 10 shows, the coupled model outperforms prior methods on all four simulation benchmarks: the best of them by 6.7 points on RoboTwin 2.0, averaged over clean and randomized scenes, and by 0.7 to 2.9 on RoboCasa, LIBERO-Plus, and RoboDojo."
+    ],
+    "limitations": [
+     "Our pretraining, about 24,000 hours, is far smaller than that of video generators, and pretraining at their scale may change which spaces serve best.",
+     "Generalization is measured in simulation; on real robots, the only out-of-domain condition is new initial positions in tube insertion (Appendix A).",
+     "Our policies also act on the current observation alone; we leave a memory of earlier observations, which RoboDojo’s memory dimension tests, to future work."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 12,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.15352",
+   "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+   "url": "https://huggingface.co/papers/2612.15352",
+   "pdf_url": "https://arxiv.org/pdf/2612.15352",
+   "code_url": "https://github.com/tapeo-ai/robot-daily-exam",
+   "authors": [
+    "Jiaji Deng",
+    "Hao Chen",
+    "Yue Wu",
+    "Zhaoyang Liu"
+   ],
+   "n_authors": 5,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 1.9,
+   "score": 0.56,
+   "signals": {
+    "sources": [
+     "arxiv",
+     "hf_daily"
+    ],
+    "upvotes": 14,
+    "comments": 1,
+    "github_stars": 6
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "A multi-day benchmark for self-improving robot-use agents.",
+     "To our knowledge, RDE is the first benchmark to combine low-level physical control with consecutive workdays, reset-free daily state, stateful user interaction, and hidden workplace constraints, with every grading unit verified solvable by an oracle reference.",
+     "Sharp capability gaps and emerging cross-day self-improvement."
+    ],
+    "key_result": [
+     "Our main findings are threefold: (1) In the low-level motor-only (motors) mode, GPT-6.2 Astra (31.7%) and GPT-6.2 Sol (31.5%) substantially outperform all other models (0.3%-6.6%), and the top five models all achieve positive cross-day gains (+1.9%-6.1%).",
+     "(2) Cross-day memory yields consistent improvements across model tiers (+13.2%); keeping workplace constraints as hidden context lowers Day 1 scores relative to upfront disclosure, but interactive feedback drives richer workspace accumulation, and hidden context overtakes disclosed context on Days 6-10."
+    ],
+    "limitations": [
+     "The current version is built on MuJoCo physics simulation and does not yet include real-robot evaluation.",
+     "For fair comparison across models, all experiments use a general-purpose coding harness with its default system prompt, without specialized optimization for long-horizon embodied work."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 13,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.13675",
+   "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+   "url": "https://huggingface.co/papers/2612.13675",
+   "pdf_url": "https://arxiv.org/pdf/2612.13675",
+   "code_url": "https://github.com/zyy182/OSCP",
+   "authors": [
+    "Yaoyin Zhang",
+    "Chongjun Tu",
+    "Zhibo Wang",
+    "Wei Cheng"
+   ],
+   "n_authors": 7,
+   "published": "2026-12-08T00:00:00.000Z",
+   "age_days": 2.9,
+   "score": 0.558,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 22,
+    "comments": 2,
+    "github_stars": 14
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We propose Ordered State-Change Prediction, which uses the task-relevant state changes observed in successful trajectories from the current interaction step until successful task termination.",
+     "It gives foundation model agents supervision on multi-step state evolution while omitting state information that stays unchanged.",
+     "OSCP builds these targets from the rollouts of each policy update, using environment-side structured states, and trains the shared policy on them jointly with the RL objective (Fig. 2)."
+    ],
+    "key_result": [
+     "With Qwen2.5-7B-Instruct, OSCP reaches average task success rates of 84.6% on ALFWorld and 73.9% on WebShop, outperforming GRPO by 9.5 and 5.8 percentage points and PaW by 6.5 and 3.4 percentage points, respectively.",
+     "On ScienceWorld, it needs 40.6% fewer collected rollouts than GRPO to reach a 40% training success rate."
+    ],
+    "limitations": [
+     "Writing a projection requires knowledge of the environment’s state interface, and the method does not apply directly to environments that expose no structured state.",
+     "On WebShop with Qwen2.5-7B-Instruct and 8 H100 GPUs, auxiliary batch construction and the auxiliary update take 4.91 s and 6.04 s per recorded call on average, about 7% of the mean iteration time of OSCP (153.2 s).",
+     "An action changes only a few task-relevant facts, so consecutive snapshots largely overlap, much of a FullStates target copies the previous snapshot, and the changed facts make up a small part of the loss."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 14,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.11844",
+   "title": "Coding2Anything",
+   "url": "https://huggingface.co/papers/2612.11844",
+   "pdf_url": "https://arxiv.org/pdf/2612.11844",
+   "code_url": "https://github.com/OpenDCAI/Coding2Anything",
+   "authors": [
+    "Ke Wang",
+    "Jingtong Tan",
+    "Chengyu Shen",
+    "Zhen Hao Wong"
+   ],
+   "n_authors": 25,
+   "published": "2026-12-06T00:00:00.000Z",
+   "age_days": 4.9,
+   "score": 0.557,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 140,
+    "comments": 1,
+    "github_stars": 10
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We use that analysis to organize methods, interpret benchmarks and empirical comparisons, and identify open problems that recur across applications.",
+     "This survey covers systems in which a model generates or revises an executable representation that specifies an artifact, defines an environment, or operates a system.",
+     "The representation can be source code, a domain-specific language, a declarative specification with defined execution semantics, or an executable sequence of operations."
+    ],
+    "key_result": [
+     "In a study of 440 matched desktop tasks, the strongest original-skill CLI route averages 188.1 seconds per task and 48.2% full passes, while the strongest screen-only route averages 455.8 seconds and 59.1% full passes .",
+     "Mean elapsed time, including agent execution, fell from 646 to 528 seconds and from 459 to 373 seconds per task."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 15,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37618",
+   "title": "Recombination without composition leads to systematic limits of meta-learned neural networks for compositionality",
+   "url": "https://arxiv.org/abs/2611.37618v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.37618v1",
+   "code_url": null,
+   "authors": [
+    "Hannah Willkomm",
+    "Tim Woydt",
+    "Antonia Wüst",
+    "Moritz Willig"
+   ],
+   "n_authors": 6,
+   "published": "2026-11-27T15:34:54Z",
+   "age_days": 13.2,
+   "score": 0.106,
+   "signals": {
+    "sources": [
+     "arxiv"
+    ]
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We introduce a hierarchy of evidence for compositional competence, from benchmark accuracy through behavioural tests to grammar- level analysis, and evaluate MLC-trained Transformer and LSTM models."
+    ],
+    "key_result": [
+     "As input length increases from two to eight, novel-query accuracy falls from 98.4% to 64.5% for the Transformer and from 98.5% to 10.5% for the LSTM.",
+     "When the inner expression and the outer application of these queries are posed separately under the same support, it answers both correctly in 98.8% and 100% of cases, whereas the LSTM does so in only 6.9% and 17.1% (Fig. 6c,d)."
+    ],
+    "limitations": [
+     "High benchmark accuracy shows that the models handle new symbol assignments within this familiar range, but does not establish whether they transfer to rare or absent query structures and rule forms.",
+     "Increasing Transformer width from 32 to 128 raised novel-query accuracy from 22.1% to 93.4%, but doubling it again to 256 added merely 2.1 percentage points, and greater depth did not consistently improve accuracy (Extended Data Fig. 1).",
+     "Episode #133, for example, reaches only 37–42% accuracy under repeated stochastic decoding for our two models and the three released checkpoints of ref. , ranking lowest or second lowest among the 200 validation episodes for each (Supplementary Table 4)."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 469,
+   "explore": true,
+   "explore_p": 0.003373,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2611.37296",
+   "title": "When Multi-LLM Agreement Misses Shared Errors: Evidence from Debt Covenants in 10-K Filings",
+   "url": "https://arxiv.org/abs/2611.37296v1",
+   "pdf_url": "https://arxiv.org/pdf/2611.37296v1",
+   "code_url": null,
+   "authors": [
+    "A. Orhun Gun"
+   ],
+   "n_authors": 1,
+   "published": "2026-11-27T11:29:51Z",
+   "age_days": 13.4,
+   "score": 0.106,
+   "signals": {
+    "sources": [
+     "arxiv"
+    ]
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "When exhibits are counted, prevalence rises by 2.8 points for both O120 (from 20.0%) and Q38 (from 24.8%).",
+     "In 2000–2006, counting exhibits raises each system’s prevalence by 6.7–7.2 points while raising each pair’s disagreement by merely 0.1–1.1 points."
+    ],
+    "limitations": [
+     "I cannot separate a model’s own error from its interaction with the fixed prompt and windows.",
+     "They exclude agreements incorporated by reference and covenants disclosed only in other documents, such as 8-K or 10-Q filings, and they do not show how often firms had covenants in force.",
+     "I do not estimate a covenant regression, so I do not document how these shared errors affect regression estimates."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 522,
+   "explore": true,
+   "explore_p": 0.003373,
+   "times_shown": 0
+  }
+ ]
+}
