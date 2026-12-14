@@ -1,0 +1,758 @@
+{
+ "schema": 3,
+ "generated_at": "2026-12-14T06:56:48+00:00",
+ "day": "2026-12-14",
+ "tags": [
+  "frontier",
+  "implementable",
+  "work"
+ ],
+ "papers": [
+  {
+   "key": "arxiv:2612.15631",
+   "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+   "url": "https://huggingface.co/papers/2612.15631",
+   "pdf_url": "https://arxiv.org/pdf/2612.15631",
+   "code_url": "https://github.com/QwenLM/Qwen-SVG",
+   "authors": [
+    "Zekai Zhang",
+    "Yanran Zhang",
+    "Shengming Yin",
+    "Kun Yan"
+   ],
+   "n_authors": 8,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 5.3,
+   "score": 0.755,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 72,
+    "comments": 5,
+    "github_stars": 3142
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 1,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.17181",
+   "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+   "url": "https://huggingface.co/papers/2612.17181",
+   "pdf_url": "https://arxiv.org/pdf/2612.17181",
+   "code_url": "https://github.com/Halley-Lab/Awesome-3D-Coding",
+   "authors": [
+    "Junwei He",
+    "Hongbo Ma",
+    "Qinfeng Xiao",
+    "Jiakui Hu"
+   ],
+   "n_authors": 29,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.69,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 139,
+    "comments": 3,
+    "github_stars": 231
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits.",
+     "We propose a four-stage protocol that applies one test format to any representation."
+    ],
+    "key_result": [
+     "Even when scripts compile on realistic industrial briefs (evaluated over text, dimensioned 2D drawings, multi-view renders, and walkthrough videos), high execution rates mask low geometric accuracy: averaged across six frontier models on the 1,770-task RealCADBench slice, mean conditional Surface IoU rises only from 0.112 on text inputs to 0.217 on rendered images (with execution rate rising from 56.5% to 81.2%), alongside large volumetric errors (41.6% for GPT-5.5 on 2D drawings in OmniMech’s 5,000-task zero-shot split), misselected chamfer or fillet edges, and weak part-level code comprehension .",
+     "Adding the target’s bounding box, center, and dimensions together with part centers and dimensions lowers Chamfer distance from 0.0150 to 0.0084 and raises SigLIP-2 from 0.917 to 0.931, and the part measurements alone cut the normalized Betti-number error from 0.905 to 0.419."
+    ],
+    "limitations": [
+     "This study synthesizes representative literature across computer graphics, mechanical CAD, 3D vision, robotics, and code-generating machine learning rather than an exhaustive bibliometric census; relative section sizes reflect purposive coverage of distinct representations, inference loops, and benchmarks.",
+     "Rapidly emerging 2025–2026 preprints are included alongside peer-reviewed archival publications when they introduce new programmatic tasks, execution-RL algorithms, developer protocols, or standalone evaluation harnesses.",
+     "Verification-channel assignments in Table 7 were coded directly from released benchmark implementations and specifications by the authors without multi-annotator kappa scoring, and quantitative pitfall analyses in Section 7.2 draw on benchmarks publishing paired model logs and controlled cue ablations."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 2,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.17346",
+   "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+   "url": "https://huggingface.co/papers/2612.17346",
+   "pdf_url": "https://arxiv.org/pdf/2612.17346",
+   "code_url": "https://github.com/Hongyang-Du/code_as_pixels",
+   "authors": [
+    "Hongyang Du",
+    "Yunfei Xie",
+    "Cheng Wan",
+    "Xiaoyan Cong"
+   ],
+   "n_authors": 10,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.666,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 41,
+    "comments": 3,
+    "github_stars": 283
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We introduce Code as Pixels, a training-free framework that pairs Python code for precise structural control with frozen diffusion models for realistic synthesis."
+    ],
+    "key_result": [
+     "On RISEBench++, which tests multi-step causal, physical, and counterfactual changes, standalone open-weight models stay below 14% accuracy, whereas Code as Pixels reaches 42.0% in a single run and 42.5% with test-time scaling, more than tripling open-weight baselines and outperforming Nano-Banana-3 (40.6%) and GPT-Image-2 (31.9%).",
+     "Single-run Code as Pixels already surpasses proprietary Nano-Banana-3 on RISEBench++ (42.00% vs. 40.60%) and GEdit-Bench v1 (7.006 vs. 6.853), and adding multi-trajectory cross-family verification (K{=}3) followed by two rounds of self-critique reflexion lifts all four editing benchmarks while overtaking Nano-Banana-3 on GEditBench v2 (Table 1)."
+    ],
+    "limitations": [
+     "First, querying an external vision-language agent across multiple rounds adds latency over a single denoising pass.",
+     "Early stopping and distilling recorded trajectories can reduce this cost.",
+     "Second, edit accuracy depends on the agent’s visual grounding in cluttered scenes, and our current pipeline handles only static 2D images rather than video or 3D scenes."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 3,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.16984",
+   "title": "Can Coding Agents Build Search Engines?",
+   "url": "https://huggingface.co/papers/2612.16984",
+   "pdf_url": "https://arxiv.org/pdf/2612.16984",
+   "code_url": "https://github.com/VectorSpaceLab/Search-Engine-Bench",
+   "authors": [
+    "Jianlyu Chen",
+    "Bingyu Yan",
+    "Haoran Jin",
+    "Niklas Muennighoff"
+   ],
+   "n_authors": 13,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.666,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 33,
+    "comments": 5,
+    "github_stars": 37
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We publicly release the complete benchmark data and evaluation toolkit to facilitate future research, and welcome community contributions to continuously expand the benchmark."
+    ],
+    "key_result": [
+     "Three performance tiers separate cleanly: the top five proprietary configurations (42.5–52.7) beat all lower models at p < 0.001 (all 45 pairs), and the top three open-weight models (25.4–27.6) beat the bottom six at p < 0.05 (all 18 pairs).",
+     "Open-weight models received zero credit more than three times as often as proprietary models (25.8% versus 7.1%) and reached 50 points on 10.6% of trials versus 35.8%."
+    ],
+    "limitations": []
+   },
+   "card_source": "pdf",
+   "ranked_at": 4,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.17335",
+   "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
+   "url": "https://huggingface.co/papers/2612.17335",
+   "pdf_url": "https://arxiv.org/pdf/2612.17335",
+   "code_url": "https://github.com/cvlab-kaist/ReMemSplat",
+   "authors": [
+    "Honggyu An",
+    "Mungyeom Kim",
+    "Minkyeong Jeon",
+    "Jisang Han"
+   ],
+   "n_authors": 11,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.607,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 30,
+    "comments": 3,
+    "github_stars": 29
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "In this paper, we present ReMemSplat (Retrieval from Token Memory for Gaussian Splatting), which extends query-based feed-forward 3DGS with two memories from which each chunk retrieves information of previous chunks, by rendering and by token selection.",
+     "We further introduce a streaming token refiner to suppress interference between chunks even when Gaussians are generated only in necessary regions.",
+     "We introduce ReMemSplat, a feed-forward streaming 3DGS model that incrementally reconstructs a scene from a stream of posed images."
+    ],
+    "key_result": [
+     "As a result, ReMemSplat achieves the best performance with only 0.44× as many Gaussians as its baseline, ZipSplat .",
+     "ReMemSplat remains robust to both the number of input views and the chunk size, and outperforms all baselines with fewer Gaussians."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 5,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.17246",
+   "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+   "url": "https://huggingface.co/papers/2612.17246",
+   "pdf_url": "https://arxiv.org/pdf/2612.17246",
+   "code_url": "https://github.com/muzishen/Awesome-Latent-Knowledge",
+   "authors": [
+    "Fei Shen",
+    "Linrui Xu",
+    "Chuancheng Shi",
+    "Chenhang Cui"
+   ],
+   "n_authors": 14,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.6,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 90,
+    "comments": 2,
+    "github_stars": 22
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We must identify what the LFM learned before the test and the conditions under which it can express or use that content.",
+     "We propose crediting both the original contribution and its independent verification, with terms for sharing benefits agreed before reuse."
+    ],
+    "key_result": [
+     "In evolutionary merging , the 10B hybrid scored higher than the 7B parameter merge on Japanese mathematics (55.2% versus 52.0%) but lower on average across nine Japanese tasks (66.2 versus 70.5).",
+     "Its Llama-3.2-3B host averaged 46.7 across 15 domains before adaptation, 50.6 with the task-output loss alone, and 54.2 with both losses."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 6,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.17132",
+   "title": "Real-Time VLAs with World Model Foresight",
+   "url": "https://huggingface.co/papers/2612.17132",
+   "pdf_url": "https://arxiv.org/pdf/2612.17132",
+   "code_url": "https://github.com/ky-ji/WM4VLA",
+   "authors": [
+    "Kangye Ji",
+    "Lei Bai",
+    "Huanan Liu",
+    "Ye Li"
+   ],
+   "n_authors": 10,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.596,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 24,
+    "comments": 3,
+    "github_stars": 23
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [
+     "We propose WM4VLA, an execution-aligned VLA inference framework that mitigates observation–execution misalignment by forecasting execution-time observations.",
+     "We realize this framework through a horizon-conditioned world model that directly predicts the scheduled future observation, and an end-to-end acceleration scheme that makes forecasting practical for real-time VLA inference.",
+     "We further introduce WM4VLA+ to adapt the policy to the forecast distribution."
+    ],
+    "key_result": [
+     "In Table 4, the full acceleration pipeline cuts image-to-image latency from 4178.7 to [math] for a 133.5× speedup, while raising PSNR from 34.43 to [math] and SSIM from 0.959 to 0.981.",
+     "On Meta-World averaged over d=1–4, macro success rises from 47.56% with stale images to 55.91% with forecasts and 60.53% with oracle images, recovering 64.4% of the oracle gain."
+    ],
+    "limitations": [
+     "Co-deploying the world model and VLA increases GPU memory requirements, which may complicate deployment on resource-constrained edge devices, and model compression or memory-efficient co-deployment could help extend the framework to such platforms.",
+     "Conditioning the world model on a single visual frame also limits explicit velocity perception for independently moving objects, while longer forecast horizons can accumulate prediction error.",
+     "Multi-frame history or streaming KV caches offer a promising direction for richer motion cues under tight latency budgets."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 7,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.14777",
+   "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+   "url": "https://huggingface.co/papers/2612.14777",
+   "pdf_url": "https://arxiv.org/pdf/2612.14777",
+   "code_url": "https://github.com/GenuX-Tech/ObjectAnchor",
+   "authors": [
+    "Liujia Ma",
+    "Yiming Hao",
+    "Jiewen Xiao",
+    "Yuantao Chen"
+   ],
+   "n_authors": 6,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 5.3,
+   "score": 0.593,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 95,
+    "comments": 2,
+    "github_stars": 20
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We verify our design on MiniMax-H3 and Wan2.1-I2V-14B.",
+     "We introduce InstRoPE: a new positional encoding technique, which injects both instance identity and 6-DoF camera-to-anchor transform into a transformer’s self-attention blocks and establishes object-level correspondence for enhancing object consistency in video generation.",
+     "We construct HyperScene: a dataset of real artist-modeled indoor scenes with complete instance-level meshes and annotations, providing a foundation for future research on world modeling and generative video rendering."
+    ],
+    "key_result": [
+     "We present Object Anchor: an instance-centric generative renderer, achieving state-of-the-art performance among open-source models on PROWBench.",
+     "We then compare two ways to inject InstRoPE (Sec. 6.4) and study how performance changes with the number of training videos (Sec. 6.5) and their mix of static and dynamic scenes (Sec. 6.6)."
+    ],
+    "limitations": [
+     "Future work will expand HyperScene to outdoor environments and richer object states."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 8,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.16424",
+   "title": "Casual Exo2Ego: From Third-Person Recordings to First-Person Videos",
+   "url": "https://huggingface.co/papers/2612.16424",
+   "pdf_url": "https://arxiv.org/pdf/2612.16424",
+   "code_url": "https://github.com/ShihMengLi/casual_exo2ego",
+   "authors": [
+    "Meng-Li Shih",
+    "Yu-Hsuan Yeh",
+    "Yu-Lun Liu",
+    "Brian Curless"
+   ],
+   "n_authors": 4,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.589,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 24,
+    "comments": 2,
+    "github_stars": 92
+   },
+   "tags": [],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "Our method achieves the highest PSNR, SSIM, and CLIP-I, and the lowest LPIPS and FVD on all three splits.",
+     "Following CrossView Warp , we combine our learned LoRA adapters at strength 0.8 with the pretrained MiniMax-H3 Turbo adapter at strength 1.0 to improve visual quality."
+    ],
+    "limitations": [
+     "Future work could investigate stronger temporal motion modeling for fast actions, and more complete scene priors with stronger person-specific conditioning for crowded scenes."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 9,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.01299",
+   "title": "4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution",
+   "url": "https://huggingface.co/papers/2612.01299",
+   "pdf_url": "https://arxiv.org/pdf/2612.01299",
+   "code_url": "https://github.com/weiyixue999/4K4World",
+   "authors": [
+    "Weiyi Xue",
+    "Jialiang Chen",
+    "Jiahao Lu",
+    "Yuanhao Su"
+   ],
+   "n_authors": 13,
+   "published": "2026-12-01T00:00:00.000Z",
+   "age_days": 13.3,
+   "score": 0.588,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 21,
+    "comments": 3,
+    "github_stars": 127
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We present 4K4World, a framework that reconstructs a 3D Gaussian scene for 4K novel-view rendering from fewer than 10 forward-facing 4K images in approximately 2 seconds.",
+     "We thus design a non-uniform grid with finer cells nearby and coarser cells farther away."
+    ],
+    "key_result": [
+     "Despite training exclusively on real DL3DV data, our method achieves 25.490 dB PSNR and 0.167 LPIPS on Syn-4K NVS, reducing LPIPS by 23.0% relative to BoundedGS and 51.6% relative to ReSplat.",
+     "Increasing the input-view count from three to nine raises PSNR from 22.150 to 24.421 dB (+2.27 dB) and reduces LPIPS from 0.203 to 0.164 (19.2%)."
+    ],
+    "limitations": [
+     "Our framework focuses on forward-facing reconstruction within a reference camera frustum.",
+     "Lateral padding can easily extend it to nearby regions outside the reference camera without retraining, as shown in the Supplementary Material.",
+     "However, supporting larger viewpoint changes, such as looking behind, may require a panoramic frustum extension, which we plan to explore in future work."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 10,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.16310",
+   "title": "Into the Continuum: Efficient Semi-Continuous Diffusion LLMs",
+   "url": "https://huggingface.co/papers/2612.16310",
+   "pdf_url": "https://arxiv.org/pdf/2612.16310",
+   "code_url": "https://github.com/xyangzhou/SC-dLLM",
+   "authors": [
+    "Xinyang Zhou",
+    "Zigeng Chen",
+    "Qi Li",
+    "Xinchao Wang"
+   ],
+   "n_authors": 4,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.587,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 23,
+    "comments": 3,
+    "github_stars": 16
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We present Semi-Continuous Diffusion Language Model (SC-dLLM), the first low-data conversion of pretrained autoregressive (AR) LLMs to blockwise continuous-state generation.",
+     "We therefore introduce Semi-Continuous Diffusion Language Model (SC-dLLM), which progressively adapts a pretrained AR backbone to predict across these three input regimes (Figure 1).",
+     "We demonstrate the first low-data conversion of a pretrained 7B AR LLM to blockwise continuous-state diffusion generation using approximately 1.1B additional training tokens."
+    ],
+    "key_result": [
+     "Increasing the fraction of interior updates from 1/4 to 3/4 raises the average from 44.59 to 46.42, and training with \\sigma=0.2 improves it by 6.64 points over \\sigma=0 (Appendix B.2).",
+     "Relative to \\tau=1.0, \\tau=0.9 yields 2.56×, 2.13×, and 2.90× throughput with score drops of 3.27, 0.79, and 0.85 points on HumanEval Plus, MBPP Plus, and GSM8K, respectively."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 11,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.14377",
+   "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+   "url": "https://huggingface.co/papers/2612.14377",
+   "pdf_url": "https://arxiv.org/pdf/2612.14377",
+   "code_url": "https://github.com/kaname-madoka18/MobileRUA",
+   "authors": [
+    "Zetian Song",
+    "Yijin Wang",
+    "Qize Yu",
+    "Yue Chen"
+   ],
+   "n_authors": 17,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 5.3,
+   "score": 0.579,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 34,
+    "comments": 2,
+    "github_stars": 48
+   },
+   "tags": [
+    "implementable",
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives.",
+     "We propose MobileRUA, a generalist RUA framework for long-horizon household tasks that enables a single general-purpose M-LLM to close the loop across multi-room search and bimanual manipulation without per-task fine-tuning or task-ID routing.",
+     "We design a multi-scale spatial prompting and two-tier primitive architecture that combines posture-conditioned single-arm reachability masks, online TSDF maps, and lightweight language priors with switchable goal-level and motion-level primitives to bridge global positioning and local contact while retaining low-level motion control and reducing M-LLM queries."
+    ],
+    "key_result": [
+     "On the 37 paired RAB initial states, the five-dimension average rises from 36.22 to 69.20 (+32.98 points; higher on 21, tied on 13, lower on 3), led by gains of +73.65 percentage points on Discovery and +34.17 on Recovery.",
+     "On B1K T00–T19, mean Q-score increases from 0.3931 to 0.6448 (+0.2518) and SR doubles from 25.00% (5/20) to 50.00% (10/20), with GPT-6.2-sol scoring higher on 9 tasks and tying on the remaining 11 tasks."
+    ],
+    "limitations": [
+     "Addressing these challenges will be the focus of our future work."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 12,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.16918",
+   "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+   "url": "https://huggingface.co/papers/2612.16918",
+   "pdf_url": "https://arxiv.org/pdf/2612.16918",
+   "code_url": "https://github.com/Weiyu0726/MiDiVLA",
+   "authors": [
+    "Weiyu Zhao",
+    "Haozhe Xie",
+    "Shuo Yang",
+    "Sizhe Zhao"
+   ],
+   "n_authors": 10,
+   "published": "2026-12-10T00:00:00.000Z",
+   "age_days": 4.3,
+   "score": 0.578,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 38,
+    "comments": 2,
+    "github_stars": 28
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We propose MiDiVLA, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling."
+    ],
+    "key_result": [
+     "MiDiVLA achieves the lowest average MSE at 0.58, compared with 0.60 for LAPA-DINOv3, the strongest General LAM by average performance, and 0.87 for the strongest Embodied LAM baseline.",
+     "The corresponding average partial-credit scores are 10.7, 13.5, and 16.1 for LAPA, UniVLA, and MiDiVLA, i.e., relative improvements of 50.5% and 19.3%."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 13,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.18943",
+   "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+   "url": "https://huggingface.co/papers/2612.18943",
+   "pdf_url": "https://arxiv.org/pdf/2612.18943",
+   "code_url": "https://github.com/QwenLM/Qwen-Image-2.1",
+   "authors": [
+    "Shengming Yin",
+    "Zhening Liu",
+    "Ningyuan Tang",
+    "Zekai Zhang"
+   ],
+   "n_authors": 65,
+   "published": "2026-12-11T00:00:00.000Z",
+   "age_days": 3.3,
+   "score": 0.576,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 5,
+    "comments": 1,
+    "github_stars": 2349
+   },
+   "tags": [
+    "work"
+   ],
+   "card": {
+    "contributions": [
+     "We aim to build a single model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation (see Figures 2 and 3).",
+     "We aim to develop a lightweight and efficient model, reducing both inference latency and cost.",
+     "We introduce a hybrid-granularity causal attention mechanism, with token-level causal masking for text and chunk-level causal masking for images, enabling KV cache reuse of the static context across denoising steps, thereby improving inference efficiency."
+    ],
+    "key_result": [
+     "Qwen-Image-2.1 outperforms all evaluated open-source models across all five dimensions, achieving an overall score of 86.8.",
+     "Extensive experiments show that Qwen-Image-2.1 achieves state-of-the-art results among open-source models on different tasks."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 14,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.14489",
+   "title": "H2-DETR: Hierarchical Hybrid Vision Transformer for Real-Time Object Detection",
+   "url": "https://huggingface.co/papers/2612.14489",
+   "pdf_url": "https://arxiv.org/pdf/2612.14489",
+   "code_url": "https://github.com/Intellindust-AI-Lab/H2-DETR",
+   "authors": [
+    "Longfei Liu",
+    "Yuting Li",
+    "Zhe Feng",
+    "Ke Ye"
+   ],
+   "n_authors": 9,
+   "published": "2026-12-09T00:00:00.000Z",
+   "age_days": 5.3,
+   "score": 0.575,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 30,
+    "comments": 2,
+    "github_stars": 48
+   },
+   "tags": [],
+   "card": {
+    "contributions": [
+     "We introduce H2-DETR, a real-time detector built upon a hierarchical hybrid ViT backbone, which learns fine-scale features directly through high-resolution convolutions and uses global self-attention at coarser resolutions to capture context efficiently.",
+     "In this paper, we introduce H2-DETR, a real-time detector built upon a hierarchical hybrid ViT that combines convolution and global self-attention at different stages.",
+     "We introduce H2-DETR, a real-time detector that pairs a hierarchical hybrid ViT with multi-scale distillation."
+    ],
+    "key_result": [
+     "This hybrid design achieves 55.9 AP and 38.4 APS, improving over the baseline by 1.6 and 2.5 points, respectively, at comparable latency.",
+     "Notably, H2-DETR-X achieves 61.0 box AP on COCO, surpassing RF-DETR-2X by 0.9 points with only 41% as many parameters and 1.68times faster inference speed."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 15,
+   "explore": false,
+   "explore_p": null,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.18618",
+   "title": "AI-Augmented Human Collaboration: A Field Experiment in Meeting Intentionality",
+   "url": "https://arxiv.org/abs/2612.18618v1",
+   "pdf_url": "https://arxiv.org/pdf/2612.18618v1",
+   "code_url": null,
+   "authors": [
+    "Lev Tankelevitch",
+    "Emily Doherty",
+    "Martin Grayson",
+    "Britta Burlin"
+   ],
+   "n_authors": 7,
+   "published": "2026-12-11T14:52:57Z",
+   "age_days": 2.7,
+   "score": 0.159,
+   "signals": {
+    "sources": [
+     "arxiv"
+    ]
+   },
+   "tags": [
+    "implementable"
+   ],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "The clearest effects occurred during and immediately after reflection (RQ1): the MPAV2 improved participants’ reported goal clarity, preparedness, and understanding of upcoming meetings (§6.2.1), and participants subsequently reported greater ease of reflection, perspective change, and awareness of meeting-related behaviors (§6.2.2).",
+     "However, evidence that these immediate gains carried into downstream changed preparation practices or meeting effectiveness was limited and mixed (RQ2; §6.2.3)."
+    ],
+    "limitations": [
+     "Limitations of the intervention, study design, and measurement qualify our conclusions about AI-assisted reflection and its effects on collaborative work.",
+     "The MPAV2 was grounded in calendar metadata and participant-supplied context, but lacked access to broader work context.",
+     "Requiring participants to articulate this background potentially increased reflective effort and limited the MPAV2’s specificity."
+    ]
+   },
+   "card_source": "html",
+   "ranked_at": 221,
+   "explore": true,
+   "explore_p": 0.003617,
+   "times_shown": 0
+  },
+  {
+   "key": "arxiv:2612.13265",
+   "title": "How Predictable Is Expert Routing in MoE Models?",
+   "url": "https://huggingface.co/papers/2612.13265",
+   "pdf_url": "https://arxiv.org/pdf/2612.13265",
+   "code_url": "https://github.com/DaizeDong/moe-routing-predictability",
+   "authors": [
+    "Daize Dong",
+    "Ximeng Sun",
+    "Shwai He",
+    "Huanwei Di"
+   ],
+   "n_authors": 7,
+   "published": "2026-12-08T14:26:19.000Z",
+   "age_days": 5.7,
+   "score": 0.422,
+   "signals": {
+    "sources": [
+     "hf_daily"
+    ],
+    "upvotes": 1,
+    "comments": 2,
+    "github_stars": 2
+   },
+   "tags": [],
+   "card": {
+    "contributions": [],
+    "key_result": [
+     "Across sixteen MoE models, we find that (1) about 90% of expert activation is predictable for the next token, while after 64 steps it drops to only about 18%; (2) a trained predictor can recover about half of this predictability for the next step, and the remainder depends on tokens not yet sampled; and (3) prediction pays off on the edge and when planned over windows of tokens, saving 12% to 14% of modeled decode time when caching experts for a single user over a slow link.",
+     "At batch size 8, the cache saving falls to 1.6% to 2.3% with the next-step predictor (Figure 13b) and 0.7% to 1.4% with the 16-step predictor."
+    ],
+    "limitations": []
+   },
+   "card_source": "html",
+   "ranked_at": 83,
+   "explore": true,
+   "explore_p": 0.003617,
+   "times_shown": 0
+  }
+ ]
+}
